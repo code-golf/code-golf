@@ -1464,10 +1464,13 @@ for ($i = 1; $i < $argc; $i++)
 '''
 
 [Picat]
-args       = [ '/usr/bin/picat', '-' ]
+args       = [ '/usr/bin/picat', '/tmp/code.pi' ]
 experiment = 1871
-size       = '11.7 MiB'
-version    = '3.9#7'
+no-proc    = true
+size       = '11.2 MiB'
+stdin-fifo = true
+stdin-path = '/tmp/code.pi'
+version    = '4.0'
 website    = 'https://picat-lang.org'
 example    = '''
 main =>

@@ -2,7 +2,7 @@ FROM debian:trixie-slim AS builder
 
 RUN apt-get update && apt-get install --yes g++ make
 
-ENV VER=397
+ENV VER=40
 
 ADD --unpack https://picat-lang.org/download/picat${VER}_src.tar.gz /
 
@@ -11,10 +11,6 @@ WORKDIR /Picat/emu
 RUN make -fMakefile.linux64 -j`nproc` \
  && strip picat
 
-COPY picat.c /
-
-RUN gcc -Wall -Werror -Wextra -o /usr/bin/picat -s /picat.c
-
 FROM codegolf/lang-base
 
 COPY --from=0 /lib/x86_64-linux-gnu/libc.so.6          \
@@ -22,9 +18,8 @@ COPY --from=0 /lib/x86_64-linux-gnu/libc.so.6          \
               /lib/x86_64-linux-gnu/libm.so.6          \
               /lib/x86_64-linux-gnu/libpthread.so.0    /lib/
 COPY --from=0 /lib64/ld-linux-x86-64.so.2              /lib64/
-COPY --from=0 /usr/bin/picat                           /usr/bin/
+COPY --from=0 /Picat/emu/picat                         /usr/bin/
 COPY --from=0 /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /usr/lib/
-COPY --from=0 /Picat/emu/picat                         /usr/local/bin/
 
 ENTRYPOINT ["picat"]
 
