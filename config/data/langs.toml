@@ -940,10 +940,13 @@ NEXT
 '''
 
 [Hare]
-args       = [ '/usr/bin/harewrapper', '-' ]
+args       = [ '/usr/local/bin/hare', 'run', '-R', 'code.ha' ]
+chdir      = '/tmp'
 env        = [ 'PATH=/usr/local/bin:/usr/bin' ]
 experiment = 1323
-size       = '11.2 MiB'
+no-proc    = true
+size       = '11.1 MiB'
+stdin-path = 'code.ha'
 version    = '0.26.0'
 website    = 'https://harelang.org'
 example    = '''
