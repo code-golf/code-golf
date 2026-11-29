@@ -77,7 +77,6 @@ func adminSolutionsRunGET(w http.ResponseWriter, r *http.Request) {
 						s.Code,
 					)
 					if err != nil {
-						s.Failing = true
 						s.Stderr = err.Error()
 						s.Took = 0
 						continue
