@@ -3522,6 +3522,7 @@ links = [
     { name = 'Rosetta Code', url = '//rosettacode.org/wiki/P-Adic_numbers,_basic' },
     { name = 'Wikipedia',    url = '//en.wikipedia.org/wiki/P-adic_number#p-adic_expansion_of_rational_numbers' },
 ]
+released = 2026-12-01
 synopsis = 'Calculate the p-adic expansion of a rational number.'
 preamble = '''
 <p>
