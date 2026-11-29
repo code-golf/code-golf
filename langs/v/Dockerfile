@@ -11,20 +11,15 @@ WORKDIR /usr/local
 ADD https://github.com/vlang/v.git#$VER .
 
 # TODO Why no worky? - ADD https://github.com/vlang/vc.git?commit=$VC_VER vc
-RUN git clone --depth=1000 https://github.com/vlang/vc \
+RUN git clone --depth=2000 https://github.com/vlang/vc \
  && cd vc && git reset --hard $VC_VER
 
 RUN make GITCLEANPULL=true && strip v
-
-COPY v.c /
-
-RUN gcc -Wall -Werror -Wextra -o /usr/bin/V -s -static /v.c
 
 FROM codegolf/lang-base
 
 COPY --from=0 /usr/bin/dash             /bin/sh
 COPY --from=0 /lib/ld-musl-*.so.1       /lib/
-COPY --from=0 /usr/bin/V                /usr/bin/
 COPY --from=0 /usr/include              /usr/include
 COPY --from=0 /usr/lib/crt1.o           \
               /usr/lib/crti.o           \
@@ -38,6 +33,6 @@ COPY --from=0 /usr/local/v              /usr/local/
 COPY --from=0 /usr/local/thirdparty/tcc /usr/local/thirdparty/tcc
 COPY --from=0 /usr/local/vlib           /usr/local/vlib
 
-ENTRYPOINT ["V"]
+ENTRYPOINT ["/usr/local/v"]
 
-CMD ["--version"]
+CMD ["version"]

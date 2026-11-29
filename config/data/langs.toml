@@ -2005,11 +2005,13 @@ fn main() {
 '''
 
 [V]
-args    = [ '/usr/bin/V', '-' ]
-size    = '43.5 MiB'
-version = '0.5.1'
-website = 'https://vlang.io'
-example = '''
+args       = [ '/usr/local/v', '-color', 'run', '/tmp/code.v' ]
+no-proc    = false
+size       = '43.6 MiB'
+stdin-path = '/tmp/code.v'
+version    = '0.5.1'
+website    = 'https://vlang.io'
+example    = '''
 import os
 
 // Printing
