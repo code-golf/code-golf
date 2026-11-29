@@ -4,16 +4,9 @@ FROM debian:trixie-slim AS builder
 
 ARG VER
 
-RUN apt-get update                   \
- && DEBIAN_FRONTEND='noninteractive' \
-    apt-get install --yes curl
+ADD --unpack https://www.jsoftware.com/download/j$VER/install/j${VER}_linux64.tar.gz /
 
-WORKDIR /j$VER
-
-RUN curl -#L https://www.jsoftware.com/download/j$VER/install/j${VER}_linux64.tar.gz \
-  | tar xz --exclude updateje.sh --strip-components 1
-
-RUN ./bin/install-usr.sh
+RUN /j$VER/bin/install-usr.sh
 
 FROM codegolf/lang-base
 
