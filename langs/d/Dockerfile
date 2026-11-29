@@ -1,8 +1,6 @@
 FROM debian:trixie-slim AS builder
 
-RUN apt-get update                   \
- && DEBIAN_FRONTEND='noninteractive' \
-    apt-get install --yes curl dpkg gcc libc6-dev
+RUN apt-get update && apt-get install --yes curl dpkg gcc libc6-dev
 
 ENV VER=2.112.1
 

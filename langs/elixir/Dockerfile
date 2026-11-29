@@ -1,8 +1,6 @@
 FROM debian:trixie-slim AS builder
 
-RUN apt-get update                   \
- && DEBIAN_FRONTEND='noninteractive' \
-    apt-get install --yes make
+RUN apt-get update && apt-get install --yes make
 
 ENV LANG='C.UTF-8' VER=1.20.5
 

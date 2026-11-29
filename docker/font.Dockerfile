@@ -1,8 +1,7 @@
 FROM node:26-trixie-slim
 
 RUN apt-get update                                \
- && DEBIAN_FRONTEND='noninteractive'              \
-    apt-get install --no-install-recommends --yes \
+ && apt-get install --no-install-recommends --yes \
     ca-certificates fontforge fonttools make      \
     python3-fontforge unzip woff2 zip
 

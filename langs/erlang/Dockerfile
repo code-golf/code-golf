@@ -1,8 +1,6 @@
 FROM debian:trixie-slim AS builder
 
-RUN apt-get update                   \
- && DEBIAN_FRONTEND='noninteractive' \
-    apt-get install --yes gcc make perl
+RUN apt-get update && apt-get install --yes gcc make perl
 
 # Also rebuild Elixir, Gleam.
 ENV VER=29.1.2

@@ -1,8 +1,6 @@
 FROM debian:trixie-slim AS builder
 
-RUN apt-get update                   \
- && DEBIAN_FRONTEND='noninteractive' \
-    apt-get install --yes curl gcc libncurses5-dev make xz-utils
+RUN apt-get update && apt-get install --yes curl gcc libncurses5-dev make xz-utils
 
 ENV VER=1.10.1
 

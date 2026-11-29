@@ -1,8 +1,7 @@
 FROM debian:bookworm-slim AS builder
 
-RUN apt-get update                   \
- && DEBIAN_FRONTEND='noninteractive' \
-    apt-get install --yes binutils curl libatomic1 libc6-dev libedit2 libncurses6 libsqlite3-0 libz3-4
+RUN apt-get update && apt-get install --yes \
+    binutils curl libatomic1 libc6-dev libedit2 libncurses6 libsqlite3-0 libz3-4
 
 ENV VER=6.4.3
 

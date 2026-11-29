@@ -2,9 +2,7 @@ ARG VER=11.0.0
 
 FROM swipl:$VER AS builder
 
-RUN apt-get update                   \
- && DEBIAN_FRONTEND='noninteractive' \
-    apt-get install --yes binutils
+RUN apt-get update && apt-get install --yes binutils
 
 RUN rm -r /usr/lib/swipl/demo \
           /usr/lib/swipl/doc

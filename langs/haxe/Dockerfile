@@ -1,8 +1,6 @@
 FROM debian:trixie-slim AS builder
 
-RUN apt-get update                   \
- && DEBIAN_FRONTEND='noninteractive' \
-    apt-get install --yes binutils
+RUN apt-get update && apt-get install --yes binutils
 
 ENV VER=4.3.7
 
