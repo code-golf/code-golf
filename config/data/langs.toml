@@ -988,10 +988,14 @@ main = do
 '''
 
 [Haxe]
-args       = [ '/usr/bin/haxe', '-' ]
-env        = [ 'HAXE_STD_PATH=/usr/local/lib/std' ]
+args       = [ '/usr/bin/haxe', '--run', 'Main' ]
+chdir      = '/tmp'
+env        = [ 'HAXE_STD_PATH=/usr/share/haxe/std' ]
 experiment = 1366
-size       = '41.2 MiB'
+no-proc    = true
+size       = '33.0 MiB'
+stdin-fifo = true
+stdin-path = 'Main.hx'
 version    = '4.3.7'
 website    = 'https://haxe.org'
 example    = '''
