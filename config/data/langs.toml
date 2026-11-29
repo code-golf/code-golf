@@ -653,9 +653,11 @@ void main(List<String> argv) {
 '''
 
 [Egel]
-args       = [ '/usr/bin/egel', '-' ]
+args       = [ '/usr/local/bin/egel', '/tmp/code.eg' ]
 experiment = 1434
-size       = '7.52 MiB'
+no-proc    = true
+size       = '7.49 MiB'
+stdin-path = '/tmp/code.eg'
 version    = '0.1.14'
 website    = 'https://egel-lang.github.io'
 example    = '''

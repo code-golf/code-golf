@@ -34,13 +34,8 @@ WORKDIR /egel/build
 RUN cmake -DCMAKE_BUILD_TYPE='MinSizeRel' .. \
  && make install && strip /usr/local/bin/egel
 
-COPY egel.c /
-
-RUN gcc -Wall -Werror -Wextra -o /usr/bin/egel -s -static /egel.c
-
 FROM codegolf/lang-base
 
-COPY --from=0 /usr/bin/egel       /usr/bin/
 COPY --from=0 /usr/local/bin/egel /usr/local/bin/
 COPY --from=0 /usr/local/lib/egel /usr/local/lib/egel
 
