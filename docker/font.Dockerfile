@@ -165,6 +165,7 @@ RUN echo [] > extras/ligatures.json                           \
     '*/2615.svg'             `# Hot Beverage`                 \
     '*/2623.svg'             `# Biohazard`                    \
     '*/2639.svg'             `# Frowning Face`                \
+    '*/269b.svg'             `# Atom Symbol`                  \
     '*/26f2.svg'             `# Fountain`                     \
     '*/26f3.svg'             `# Flag in Hole`                 \
     '*/2702.svg'             `# Scissors`                     \

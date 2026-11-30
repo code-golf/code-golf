@@ -393,6 +393,7 @@ BEGIN
     IF holes >= 111 THEN earned := earn(earned, 'disappearing-act',           user_id); END IF;
     IF holes >= 120 THEN earned := earn(earned, 'five',                       user_id); END IF;
     IF holes >= 128 THEN earned := earn(earned, '8-bit-wonder',               user_id); END IF;
+    IF holes >= 137 THEN earned := earn(earned, 'finely-structured',          user_id); END IF;
 
     RETURN earned;
 END;
