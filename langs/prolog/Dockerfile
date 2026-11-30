@@ -1,4 +1,4 @@
-ARG VER=11.0.0
+ARG VER=11.0.1
 
 FROM swipl:$VER AS builder
 

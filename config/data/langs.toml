@@ -522,8 +522,9 @@ end-program.
 [Coconut]
 args    = [ '/usr/bin/coconut', '--quiet', '--target', 'sys', '--keep-lines', '--argv' ]
 env     = [ 'PYTHON_COLORS=1' ]
-size    = '86.2 MiB'
-version = '3.2.0'
+no-proc = true
+size    = '94.6 MiB'
+version = '3.3.0'
 website = 'https://coconut-lang.org'
 example = '''
 import sys
@@ -698,9 +699,10 @@ for arg <- System.argv, do: IO.puts arg
 [Erlang]
 args     = [ '/usr/bin/erlang', '-' ]
 env      = [ 'LANG=C.UTF-8' ]
+no-proc  = true
 released = 2025-11-27
 size     = '51.2 MiB'
-version  = 'OTP 29.1.2'
+version  = 'OTP 29.1.3'
 website  = 'https://www.erlang.org'
 example  = '''
 main(Args) ->
@@ -826,7 +828,7 @@ end
 args    = [ '/usr/bin/gleam', '-' ]
 env     = [ 'ERL_LIBS=/tmp/build/dev/erlang', 'LANG=C.UTF-8' ]
 no-proc = true
-size    = '76.2 MiB'
+size    = '76.3 MiB'
 version = '1.19.2'
 website = 'https://gleam.run'
 example = '''
@@ -1535,10 +1537,10 @@ ForEach ($arg in $args) {
 args       = [ '/usr/bin/swipl', '-g', 'halt', '/tmp/code.pl' ]
 env        = [ 'LANG=C.UTF-8' ]
 no-proc    = true
-size       = '64.6 MiB'
+size       = '64.7 MiB'
 stdin-fifo = true
 stdin-path = '/tmp/code.pl'
-version    = 'SWI-Prolog 11.0.0'
+version    = 'SWI-Prolog 11.0.1'
 website    = 'https://www.swi-prolog.org'
 example    = '''
 % Printing
@@ -1698,7 +1700,7 @@ args      = [ '/usr/bin/rockstar', '-' ]
 no-proc   = true
 redirects = [ 'rockstar-2' ]
 size      = '3.31 MiB'
-version   = '2.0.38'
+version   = '2.0.45'
 website   = 'https://codewithrockstar.com'
 example   = '''
 (Printing)

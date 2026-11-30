@@ -3,7 +3,7 @@ FROM debian:trixie-slim AS builder
 RUN apt-get update && apt-get install --yes gcc make perl
 
 # Also rebuild Elixir, Gleam.
-ENV VER=29.1.2
+ENV VER=29.1.3
 
 WORKDIR /otp_src_$VER
 

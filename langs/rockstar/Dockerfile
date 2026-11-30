@@ -1,15 +1,14 @@
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100-alpine3.24-amd64 AS builder
+FROM mcr.microsoft.com/dotnet/sdk:10.0.404-alpine3.24-amd64 AS builder
 
 RUN apk add --no-cache gcc musl-dev zlib-dev
 
-ENV VER=2.0.38
+ENV VER=2.0.45
 
 WORKDIR /rockstar
 
 ADD https://github.com/RockstarLang/rockstar.git#v$VER .
 
-RUN find Starship -name '*.csproj' -exec sed -Ei 's/\bnet\d+\b/net11/' {} + \
- && dotnet publish Starship/Rockstar -c Release -o /out                     \
+RUN dotnet publish Starship/Rockstar -c Release -o /out \
     -p:InvariantGlobalization=true -p:PublishAot=true -p:StaticExecutable=true
 
 FROM codegolf/lang-base
