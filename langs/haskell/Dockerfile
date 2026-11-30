@@ -4,10 +4,6 @@ ENV VER=9.14.1
 
 RUN apk add --no-cache ghc=$VER-r2 musl-dev
 
-COPY haskell.c /
-
-RUN gcc -D VER="\"$VER\"" -Wall -Werror -Wextra -o /usr/bin/haskell -s haskell.c
-
 RUN find /usr/lib -name '*.a' -delete
 
 # Delete all libraries except 'ffi', 'ghc', 'gmp', and 'ncursesw'.
@@ -25,13 +21,15 @@ RUN rm -r /usr/lib/ghc-$VER/lib/x86_64-linux-ghc-$VER-*/Cabal-* \
  && find /usr/lib/ghc-$VER/bin -type f                          \
     -not \( -name ghc-$VER -or -name runghc-$VER \) -delete
 
+RUN ln -fs /usr/lib/ghc-$VER/bin/runghc-$VER /usr/bin/runghc
+
 FROM codegolf/lang-base
 
-COPY --from=0 /lib/ld-musl-*.so.1 /lib/
-COPY --from=0 /usr/bin/cc         \
-              /usr/bin/haskell    /usr/bin/
-COPY --from=0 /usr/lib            /usr/lib
+COPY --from=0           /usr/bin/cc         /usr/bin/
+COPY --from=0 --parents /lib/ld-musl-*.so.1 \
+                        /usr/bin/runghc     \
+                        /usr/lib            /
 
-ENTRYPOINT ["haskell"]
+ENTRYPOINT ["runghc"]
 
 CMD ["--version"]
