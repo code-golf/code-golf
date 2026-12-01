@@ -518,8 +518,8 @@ end-program.
 [Coconut]
 args    = [ '/usr/bin/coconut', '--quiet', '--target', 'sys', '--keep-lines', '--argv' ]
 env     = [ 'PYTHON_COLORS=1' ]
-size    = '94.6 MiB'
-version = '3.3.0'
+size    = '94.8 MiB'
+version = '3.3.1'
 website = 'https://coconut-lang.org'
 example = '''
 import sys
@@ -897,8 +897,8 @@ args     = [ '/usr/bin/groovy', '-e', '$code' ]
 env      = [ 'JAVA_HOME=/opt/java', 'JAVA_OPTS=-XX:ActiveProcessorCount=1' ]
 procfs   = true
 released = 2025-08-29
-size     = '67.8 MiB'
-version  = '6.0.0'
+size     = '68.1 MiB'
+version  = '6.0.1'
 website  = 'https://groovy-lang.org'
 example  = '''
 // Printing
@@ -942,7 +942,7 @@ args       = [ '/usr/local/bin/hare', 'run', '-R', 'code.ha' ]
 chdir      = '/tmp'
 env        = [ 'PATH=/usr/local/bin:/usr/bin' ]
 experiment = 1323
-size       = '11.1 MiB'
+size       = '12.3 MiB'
 stdin-path = 'code.ha'
 version    = '0.26.0'
 website    = 'https://harelang.org'
@@ -1043,7 +1043,7 @@ example = '''
 [Hush]
 args       = [ '/usr/bin/hush', '-' ]
 experiment = 656
-size       = '2.02 MiB'
+size       = '2.03 MiB'
 version    = '0.1.4'
 website    = 'https://hush-shell.github.io'
 example    = '''
@@ -1382,9 +1382,9 @@ args       = [ '/usr/local/bin/odin', 'run', 'code.odin', '-file', '-o:none', '-
 chdir      = '/tmp'
 experiment = 766
 procfs     = true
-size       = '339 MiB'
+size       = '342 MiB'
 stdin-path = '/tmp/code.odin'
-version    = '2026-11'
+version    = '2026-12'
 website    = 'https://odin-lang.org'
 example    = '''
 package main
@@ -1730,7 +1730,7 @@ chdir      = '/tmp'
 compile    = [ '/usr/local/bin/rustc', '--color=always', '--edition=2024', '-C', 'linker=/usr/bin/ld', '-O', 'code.rs' ]
 size       = '422 MiB'
 stdin-path = 'code.rs'
-version    = '1.100.0'
+version    = '1.100.1'
 website    = 'https://www.rust-lang.org'
 example    = '''
 fn main() {

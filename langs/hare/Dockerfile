@@ -2,7 +2,7 @@ FROM alpine:3.24 AS builder
 
 RUN apk add --no-cache gcc make musl-dev qbe scdoc
 
-ENV VER=0.26.0
+ENV VER=0.26.3
 
 WORKDIR /harec-$VER
 
@@ -23,6 +23,7 @@ RUN strip /usr/local/bin/hare \
 
 FROM codegolf/lang-base
 
+COPY --from=0 /bin/sh                    /bin/
 COPY --from=0 /lib/ld-musl-*.so.1        /lib/
 COPY --from=0 /usr/bin/as                \
               /usr/bin/ld                \
