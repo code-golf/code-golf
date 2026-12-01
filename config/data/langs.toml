@@ -2,6 +2,7 @@
 args       = [ '/usr/bin/05ab1e', '-' ]
 env        = [ 'LANG=C.UTF-8' ]
 experiment = 233
+no-proc    = true
 size       = '37.4 MiB'
 version    = 'c31668b'
 website    = 'https://github.com/Adriandmen/05AB1E'
@@ -18,6 +19,7 @@ example    = '''
 
 ['><>']
 args    = [ '/usr/bin/fish', '--no-prng', '-c', '$code', '-u' ]
+no-proc = false
 size    = '662 KiB'
 version = 'e9fe296'
 website = 'https://github.com/primo-ppcg/fish-jit'
@@ -86,6 +88,7 @@ example    = '''
 [ArkScript]
 args     = [ '/usr/bin/arkscript', '-' ]
 env      = [ 'ARKSCRIPT_PATH=/usr/lib/Ark' ]
+no-proc  = true
 released = 2026-03-19
 size     = '3.23 MiB'
 version  = '4.8.0'
@@ -107,6 +110,7 @@ example  = '''
 [Arturo]
 args       = [ '/usr/bin/arturo', '-e', '$code' ]
 experiment = 915
+no-proc    = true
 size       = '4.94 MiB'
 version    = '0.10.0'
 website    = 'https://arturo-lang.io'
@@ -225,6 +229,7 @@ BEGIN {
 
 [Bash]
 args    = [ '/usr/bin/bash', '-s', '-' ]
+no-proc = true
 size    = '1.35 MiB'
 version = '5.3.9'
 website = 'https://www.gnu.org/software/bash/'
@@ -245,6 +250,7 @@ done
 
 [BASIC]
 args    = [ '/usr/bin/basic', '-' ]
+no-proc = false
 size    = '74.0 MiB'
 version = 'FreeBASIC 1.10.1'
 website = 'https://freebasic.net'
@@ -266,6 +272,7 @@ Next
 [Befunge]
 args       = [ '/usr/bin/befunge', '-' ]
 experiment = 428
+no-proc    = true
 size       = '316 KiB'
 version    = '29e4cfa'
 website    = 'https://github.com/VorpalBlade/cfunge'
@@ -308,6 +315,7 @@ end
 [BQN]
 args       = [ '/usr/bin/bqn', '-' ]
 experiment = 474
+no-proc    = true
 size       = '1.72 MiB'
 version    = 'CBQN 0.12.0'
 website    = 'https://github.com/dzaima/CBQN'
@@ -324,6 +332,7 @@ example    = '''
 
 [brainfuck]
 args    = [ '/usr/bin/brainfuck', '-xc', '$code' ]
+no-proc = true
 size    = '55.7 KiB'
 version = '103be5b'
 website = 'https://github.com/primo-ppcg/bfci'
@@ -351,6 +360,7 @@ with 65536 cells; and cells are 8 bit with wrapping;
 
 [C]
 args    = [ '/usr/bin/c', '-run', '-' ]
+no-proc = false
 size    = '1.75 MiB'
 version = 'TCC 0.9.27'
 website = 'https://bellard.org/tcc/'
@@ -430,6 +440,7 @@ int main(int argc, char* argv[]) {
 [Civet]
 args    = [ '/usr/local/dist/civet', '--comptime', '--no-config', '-' ]
 env     = [ 'NODE_ICU_DATA=/usr/share/icu' ]
+no-proc = true
 size    = '78.0 MiB'
 version = '0.11.15'
 website = 'https://civet.dev'
@@ -545,6 +556,7 @@ for arg in sys.argv[1:]:
 args       = [ '/usr/bin/coffee', '/proc/self/fd/0' ]
 env        = [ 'NODE_ICU_DATA=/usr/share/icu' ]
 experiment = 450
+no-proc    = false
 size       = '76.4 MiB'
 version    = '2.7.1'
 website    = 'https://coffeescript.org'
@@ -563,6 +575,7 @@ for arg in process.argv[2..]
 
 ['Common Lisp']
 args      = [ '/usr/bin/clisp', '-' ]
+no-proc   = true
 redirects = [ 'lisp' ]
 size      = '31.0 MiB'
 version   = 'GNU CLISP 2.49.92'
@@ -608,6 +621,7 @@ end
 args    = [ '/usr/bin/dmd', '-color=on', '-run', '-' ]
 chdir   = '/tmp'    # FIXME dmd `-od=/tmp` doesn't work with `-run -`
 env     = [ 'PATH=/usr/bin' ]
+no-proc = false
 size    = '98.1 MiB'
 version = 'DMD 2.112.1'
 website = 'https://dlang.org'
@@ -742,6 +756,7 @@ let main args =
 
 [Factor]
 args    = [ '/usr/bin/factor', '/proc/self/fd/0' ]
+no-proc = false
 size    = '219 MiB'
 version = '0.102'
 website = 'https://factorcode.org'
@@ -759,6 +774,7 @@ command-line get-global [ print ] each
 [Fennel]
 args       = [ '/usr/bin/fennel', '/proc/self/fd/0' ]
 experiment = 1144
+no-proc    = false
 size       = '732 KiB'
 version    = '1.6.1'
 website    = 'https://fennel-lang.org'
@@ -777,6 +793,7 @@ example    = '''
 
 [Forth]
 args    = [ '/usr/bin/forth', '/proc/self/fd/0' ]
+no-proc = false
 size    = '618 KiB'
 version = 'GNU Forth 0.7.3'
 website = 'https://www.gnu.org/software/gforth/'
@@ -799,6 +816,7 @@ bye
 
 [Fortran]
 args    = [ '/usr/bin/fortran', '-' ]
+no-proc = true
 size    = '78.0 MiB'
 version = 'GNU Fortran 15.3.0'
 website = 'https://gcc.gnu.org/fortran/'
@@ -852,6 +870,7 @@ pub fn main() {
 [Go]
 args    = [ '/usr/bin/gowrapper', '-' ]
 env     = [ 'GOCACHE=/tmp/cache' ]
+no-proc = false
 size    = '374 MiB'
 version = '1.27.4'
 website = 'https://go.dev'
@@ -1074,6 +1093,7 @@ end
 [Hy]
 args       = [ '/usr/bin/hy', '-' ]
 experiment = 586
+no-proc    = true
 size       = '46.4 MiB'
 version    = '1.3.1'
 website    = 'https://hylang.org'
@@ -1111,6 +1131,7 @@ $
 [J]
 args    = [ '/usr/bin/j', '/proc/self/fd/0' ]
 env     = [ 'GLIBC_TUNABLES=glibc.rtld.execstack=2' ]
+no-proc = false
 size    = '11.6 MiB'
 version = '9.7.1'
 website = 'https://www.jsoftware.com'
@@ -1186,6 +1207,7 @@ for (let arg of arguments)
 
 [jq]
 args    = [ '/usr/bin/jq', '--args', '--null-input', '--raw-output', '--', '$code' ]
+no-proc = true
 size    = '1.04 MiB'
 version = '1.8.2'
 website = 'https://jqlang.github.io/jq/'
@@ -1223,6 +1245,7 @@ end
 
 [K]
 args    = [ '/usr/bin/k', '/proc/self/fd/0' ]
+no-proc = false
 size    = '650 KiB'
 version = 'b9eeb91e03'
 website = 'https://codeberg.org/ngn/k'
@@ -1240,6 +1263,7 @@ example = '''
 [Knight]
 args       = [ '/usr/bin/knight', '-e', '$code' ]
 experiment = 2360
+no-proc    = true
 size       = '372 KiB'
 version    = 'a2c31e4'
 website    = 'https://github.com/synt7x/knightjit'
@@ -1282,6 +1306,7 @@ for (arg in args)
 [Lily]
 args       = [ '/usr/bin/lily', '-s', '$code' ]
 experiment = 2577
+no-proc    = true
 size       = '353 KiB'
 version    = '2.5'
 website    = 'https://lily-lang.org'
@@ -1304,6 +1329,7 @@ for arg in sys.argv.slice(1): {
 
 [Lua]
 args    = [ '/usr/bin/lua', '-' ]
+no-proc = true
 size    = '400 KiB'
 version = '5.5.1'
 website = 'https://www.lua.org'
@@ -1368,6 +1394,7 @@ for arg in commandLineParams():
 
 [OCaml]
 args    = [ '/usr/bin/ocaml', '-color=always', '/proc/self/fd/0' ]
+no-proc = false
 size    = '101 MiB'
 version = '5.5.2'
 website = 'https://ocaml.org'
@@ -1391,6 +1418,7 @@ Sys.argv
 args       = [ '/usr/local/bin/odin', 'run', 'code.odin', '-file', '-o:none', '--' ]
 chdir      = '/tmp'
 experiment = 766
+no-proc    = false
 size       = '339 MiB'
 stdin-path = '/tmp/code.odin'
 version    = '2026-11'
@@ -1419,6 +1447,7 @@ main :: proc() {
 
 [Pascal]
 args    = [ '/usr/bin/pascal', '-' ]
+no-proc = false
 size    = '26.8 MiB'
 version = 'FPC 3.2.2'
 website = 'https://freepascal.org'
@@ -1441,6 +1470,7 @@ end.
 
 [Perl]
 args    = [ '/usr/bin/perl', '-E', '$code', '--' ]
+no-proc = true
 size    = '5.86 MiB'
 version = '5.44.0'
 website = 'https://www.perl.org'
@@ -1558,6 +1588,7 @@ example    = '''
 [Python]
 args    = [ '/usr/bin/python', '-u', '-' ]
 env     = [ 'PYTHON_COLORS=1' ]
+no-proc = true
 size    = '31.1 MiB'
 version = '3.15.2'
 website = 'https://www.python.org'
@@ -1579,6 +1610,7 @@ for arg in sys.argv[1:]:
 [Qore]
 args       = [ '/usr/bin/qore', '--allow-bare-refs', '-K', '--mit', '-pno-external-access', '-e', '$code', '--' ]
 experiment = 1928
+no-proc    = true
 size       = '17.7 MiB'
 version    = '2.2.1'
 website    = 'https://qore.org'
@@ -1620,6 +1652,7 @@ for (arg in commandArgs(TRUE)) {
 [Racket]
 args       = [ '/usr/bin/racket', '-e', '$code', '--' ]
 experiment = 1358
+no-proc    = true
 size       = '30.2 MiB'
 version    = '9.3'
 website    = 'https://racket-lang.org'
@@ -1656,6 +1689,7 @@ say 'Hello, World!';
 [Rebol]
 args       = [ '/usr/bin/rebol', '-qw', '--do', '$code', '--', '--script', '' ]
 experiment = 189
+no-proc    = false
 size       = '1.24 MiB'
 version    = '2.7.8.4.10'
 website    = 'https://www.rebol.com'
@@ -1677,6 +1711,7 @@ foreach arg system/options/args [
 [Rexx]
 args       = [ '/usr/bin/rexx', '--args', '/proc/self/fd/0' ]
 experiment = 873
+no-proc    = false
 size       = '1.13 MiB'
 version    = 'Regina 3.9.7'
 website    = 'https://regina-rexx.sourceforge.io'
@@ -1807,6 +1842,7 @@ example    = '''
 
 [sed]
 args    = [ '/usr/bin/sed', '-E', '-z', '--sandbox', '-u', '--', '$code' ]
+no-proc = true
 size    = '253 KiB'
 version = 'GNU sed 4.10'
 website = 'https://www.gnu.org/software/sed/'
@@ -1836,6 +1872,7 @@ G
 
 [SQL]
 args    = [ '/usr/bin/sql', '-' ]
+no-proc = true
 size    = '1.33 MiB'
 version = 'SQLite 3.54.1'
 website = 'https://sqlite.org'
@@ -1884,6 +1921,7 @@ foreach (arg in vargv)
 args       = [ '/usr/bin/stax', '-' ]
 env        = [ 'NODE_ICU_DATA=/usr/share/icu' ]
 experiment = 439
+no-proc    = true
 size       = '75.6 MiB'
 version    = '1.2.1'
 website    = 'https://github.com/tomtheisen/stax'
@@ -1921,6 +1959,7 @@ for arg in CommandLine.arguments[1...] {
 
 [Tcl]
 args    = [ '/usr/bin/tcl', '/proc/self/fd/0' ]
+no-proc = false
 size    = '6.10 MiB'
 version = '9.1.0'
 website = 'https://www.tcl-lang.org'
@@ -1941,6 +1980,7 @@ foreach arg $argv {
 
 [TeX]
 args    = [ '/usr/bin/tex', '$code' ]
+no-proc = true
 size    = '8.02 MiB'
 version = '3.141592653'
 website = 'https://tug.org'
@@ -2108,6 +2148,7 @@ example    = '''
 
 [Wren]
 args    = [ '/usr/bin/wren', '-' ]
+no-proc = true
 size    = '522 KiB'
 version = '0.4.0'
 website = 'https://wren.io'
@@ -2126,6 +2167,7 @@ for (a in Process.arguments) System.print(a)
 
 [Zig]
 args       = [ '/usr/bin/zig', 'run', '-freference-trace', '-fstrip', '--color', 'on', '/tmp/code.zig', '--' ]
+no-proc    = false
 size       = '205 MiB'
 stdin-path = '/tmp/code.zig'
 version    = '0.17.1'
