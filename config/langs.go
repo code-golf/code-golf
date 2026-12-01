@@ -46,7 +46,7 @@ type Lang struct {
 	ID                            string         `json:"id"`
 	LogoURL                       string         `json:"logo-url"`
 	Name                          string         `json:"name"`
-	NoProc                        bool           `json:"-" toml:"no-proc"`
+	ProcFS                        bool           `json:"-"`
 	Released                      toml.LocalDate `json:"released"`
 	Size                          string         `json:"size"`
 	StdinPath                     string         `json:"-" toml:"stdin-path"`

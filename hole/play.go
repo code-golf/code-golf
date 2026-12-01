@@ -277,8 +277,8 @@ func runCode(
 		cmd.Args = append(cmd.Args, lang.Compile...)
 		cmd.Args = append(cmd.Args, "--")
 	}
-	if lang.NoProc {
-		cmd.Args = append(cmd.Args, "--no-proc")
+	if lang.ProcFS {
+		cmd.Args = append(cmd.Args, "--procfs")
 	}
 	if lang.StdinPath != "" {
 		cmd.Args = append(cmd.Args, "--stdin-path="+lang.StdinPath)

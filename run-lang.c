@@ -48,7 +48,7 @@
 #define STR_WITH_LEN(str) str, sizeof(str) - 1
 
 int main(int argc, char *argv[]) {
-    bool no_proc = false, stdin_fifo = false;
+    bool procfs = false, stdin_fifo = false;
     char *chdir_path = NULL, *stdin_path = NULL;
     char **compile_argv = NULL;
 
@@ -73,8 +73,8 @@ int main(int argc, char *argv[]) {
             argv[i] = NULL;
             compile_argv = &argv[compile_start];
         }
-        else if (strcmp(argv[i], "--no-proc") == 0) {
-            no_proc = true;
+        else if (strcmp(argv[i], "--procfs") == 0) {
+            procfs = true;
         }
         else if (strncmp(argv[i], "--stdin-path=", 13) == 0) {
             stdin_path = argv[i] + 13;
@@ -89,7 +89,7 @@ int main(int argc, char *argv[]) {
 
     if (i >= argc) {
         fprintf(stderr,
-            "usage: %s [--no-proc] [--stdin-path=/path] [--stdin-fifo] <program> [args...]\n", argv[0]);
+            "usage: %s [--procfs] [--stdin-path=/path] [--stdin-fifo] <program> [args...]\n", argv[0]);
         return 2;
     }
 
@@ -112,7 +112,7 @@ int main(int argc, char *argv[]) {
     if (umount2("/", MNT_DETACH) < 0)
         ERR_AND_EXIT("umount2");
 
-    if (!no_proc) {
+    if (procfs) {
         if (mount("proc", "/proc", "proc", MS_NODEV|MS_NOEXEC|MS_NOSUID, NULL) < 0)
             ERR_AND_EXIT("mount proc");
 
