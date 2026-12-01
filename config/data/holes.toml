@@ -3517,7 +3517,6 @@ authors = [
     '0177431f-324b-7eeb-a54d-7d22ed254024', # thatbirdguythatuknownot
 ]
 category = 'Mathematics'
-experiment = 882
 links = [
     { name = 'Rosetta Code', url = '//rosettacode.org/wiki/P-Adic_numbers,_basic' },
     { name = 'Wikipedia',    url = '//en.wikipedia.org/wiki/P-adic_number#p-adic_expansion_of_rational_numbers' },
