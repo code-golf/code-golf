@@ -104,12 +104,12 @@ CREATE TYPE lang AS ENUM (
     'f-sharp', 'factor', 'fennel', 'fish', 'forth', 'fortran', 'gleam', 'go',
     'golfscript', 'groovy', 'harbour', 'hare', 'haskell', 'haxe', 'hexagony',
     'hush', 'hy', 'iogii', 'j', 'janet', 'java', 'javascript', 'jq', 'julia',
-    'k', 'knight', 'kotlin', 'lean', 'lily', 'lua', 'luau', 'nim', 'ocaml', 'odin',
-    'pascal', 'perl', 'php', 'picat', 'powershell', 'prolog', 'python',
-    'qore', 'r', 'racket', 'raku', 'rebol', 'rexx', 'rockstar', 'ruby',
-    'rust', 'scala', 'scheme', 'sed', 'sql', 'squirrel', 'stax', 'swift',
-    'tcl', 'tex', 'uiua', 'umka', 'v', 'vala', 'viml', 'vyxal', 'wren', 'zig',
-    'zuzuscript'
+    'k', 'knight', 'kotlin', 'lean', 'lily', 'lua', 'luau', 'nim', 'ocaml',
+    'odin', 'pascal', 'perl', 'php', 'picat', 'powershell', 'prolog',
+    'python', 'qore', 'r', 'racket', 'raku', 'rebol', 'rexx', 'rockstar',
+    'ruby', 'rust', 'scala', 'scheme', 'sed', 'sql', 'squirrel', 'stax',
+    'swift', 'tcl', 'tex', 'uiua', 'umka', 'v', 'vala', 'viml', 'vyxal',
+    'wren', 'zig', 'zuzuscript'
 );
 
 CREATE TYPE medal AS ENUM ('unicorn', 'diamond', 'gold', 'silver', 'bronze');
