@@ -644,7 +644,7 @@ int main(int argc, char *argv[]) {
         \******/
 
         // CPU Node
-        // ALLOW(getcpu), // 309
+        ALLOW(getcpu), // 309
 
         // Memory Node
         ALLOW(get_mempolicy),              // 239
