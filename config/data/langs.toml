@@ -773,9 +773,9 @@ example    = '''
 [Forth]
 args    = [ '/usr/bin/forth', '/proc/self/fd/0' ]
 procfs  = true
-size    = '618 KiB'
-version = 'GNU Forth 0.7.3'
-website = 'https://www.gnu.org/software/gforth/'
+size    = '3.43 MiB'
+version = 'GNU Forth 1.0.2'
+website = 'https://gforth.org/'
 example = '''
 \ Printing
 .( Hello, World!) CR

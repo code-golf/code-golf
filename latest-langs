@@ -46,7 +46,7 @@ constant %paths = (
     'F#'           => 'en.wikipedia.org/wiki/F_Sharp_(programming_language)',
     'Factor'       => 'github.com/factor/factor/releases/latest',
     'Fennel'       => 'fennel-lang.org/downloads/?C=M;O=D',
-    'Forth'        => 'ftp.gnu.org/gnu/gforth/?C=M;O=D',
+    'Forth'        => 'www.complang.tuwien.ac.at/forth/gforth/?C=M;O=D',
     'Fortran'      => 'en.wikipedia.org/wiki/GNU_Compiler_Collection',
     'Gleam'        => 'github.com/gleam-lang/gleam/releases/latest',
     'Go'           => 'endoflife.date/api/go.json',
@@ -132,6 +132,7 @@ for %langs{ @langs || * }:p.sort: *.key.fc -> (:key($name), :value(%lang)) {
         when / 'aplwiki'           / { $res ~~ / ' release' .+? <(<ver>)> / }
         when / 'chromium'          / { $res ~~ / '>Version' .+? <(<ver>)> / }
         when / 'codeberg'          / { $res ~~ / '"shortsha">' <(<ver>)> / }
+        when / 'complang'          / { $res ~~ / 'gforth-' <(<ver>)> '.tar.xz' / }
         when / 'crates.io'         / { $res.&from-json<crate><max_stable_version> }
         when / 'dyalog.com'        / { $res ~~ / <(<ver>)> ' for Linux' / }
         when / 'endoflife'         / { $res.&from-json[0]<latest>.match(/<(<ver>)>/).subst(/\+.*/) }
