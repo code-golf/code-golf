@@ -771,12 +771,12 @@ example    = '''
 '''
 
 [Forth]
-args    = [ '/usr/bin/forth', '/proc/self/fd/0' ]
-procfs  = true
-size    = '3.43 MiB'
-version = 'GNU Forth 1.0.2'
-website = 'https://gforth.org/'
-example = '''
+args       = [ '/usr/bin/forth', '/tmp/code.f' ]
+size       = '3.60 MiB'
+stdin-path = '/tmp/code.f'
+version    = 'GNU Forth 1.0.2'
+website    = 'https://gforth.org/'
+example    = '''
 \ Printing
 .( Hello, World!) CR
 
