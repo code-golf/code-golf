@@ -1713,17 +1713,32 @@ version   = '2.0.51'
 website   = 'https://codewithrockstar.com'
 example   = '''
 (Printing)
-print "Hello, World!"
+My solution holds shorter alternatives
+My code holds complicated algorithms combined
+The trick was a convoluting find
+The game is programming, experiments, competition
+The night holds unnecessary keystrokes, repetition
+Victories are less code
+
+A byte is the breakthrough
+The record holds new optimisations
+Rock my solution like I circumvent limitations
+Rock my solution with my code, my code, the game, victories
+The leaderboard holds shortest entries
+
+Rock my solution with a byte
+Rock the leaderboard with the game, the trick, my code, the night
+My solution is with the leaderboard
+Whisper my solution with the record
 
 (Looping)
-for x in 10
-  print x
-end
+codegolf is perpetually bytesaving
+for every hole in codegolf
+  shout the hole, yeah!
 
 (Accessing arguments)
-for arg in arguments
-  print arg
-end
+for every solution in the world
+  say the solution, baby
 '''
 
 [Ruby]
