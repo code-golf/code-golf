@@ -11,7 +11,7 @@ bench:
 bump:
 	@go get -u
 	@go mod tidy -compat=1.27
-	@npm upgrade --allow-git=root
+	@npm upgrade
 
 cert:
 	@mkcert -install localhost

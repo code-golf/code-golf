@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: latest
 
-      - run: npm install --allow-git=root
+      - run: npm install
       - run: make lint
       - run: make test
       - run: go install filippo.io/mkcert@latest
