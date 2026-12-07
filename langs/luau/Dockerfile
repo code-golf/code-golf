@@ -1,8 +1,8 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache g++ linux-headers make
 
-ENV VER=0.748
+ENV VER=0.749
 
 WORKDIR /luau
 

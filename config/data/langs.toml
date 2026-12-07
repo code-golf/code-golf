@@ -400,7 +400,7 @@ chdir      = '/tmp'
 compile    = [ '/usr/bin/clang', '-std=c++26', '--target=x86_64-alpine-linux-musl', '-O2', '-lstdc++', '-fcolor-diagnostics', '-o', 'code', 'code.cpp', '/unbuffered.cpp' ]
 size       = '118 MiB'
 stdin-path = 'code.cpp'
-version    = 'Clang 23.1.6'
+version    = 'Clang 23.1.7'
 website    = 'https://clang.llvm.org'
 example    = '''
 #include <print>
@@ -1254,8 +1254,8 @@ example    = '''
 [Kotlin]
 args    = [ '/opt/java/bin/java', '--enable-native-access=ALL-UNNAMED', '--sun-misc-unsafe-memory-access=allow', '-jar', '/usr/lib/kotlin-compiler.jar', '-Xuse-fast-jar-file-system', '-e', '$code', '--' ]
 procfs  = true
-size    = '140 MiB'
-version = '2.4.21'
+size    = '141 MiB'
+version = '2.5.0'
 website = 'https://kotlinlang.org'
 example = '''
 // Printing
@@ -1338,9 +1338,9 @@ end
 [Luau]
 args       = [ '/usr/bin/luau', '-O2', '-g0', '/tmp/code.luau', '-a' ]
 experiment = 1044
-size       = '2.63 MiB'
+size       = '2.64 MiB'
 stdin-path = '/tmp/code.luau'
-version    = '0.748'
+version    = '0.749'
 website    = 'https://luau.org'
 example    = '''
 -- Printing

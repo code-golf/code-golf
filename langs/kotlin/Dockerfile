@@ -1,8 +1,8 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache bash
 
-ENV VER=2.4.21
+ENV VER=2.5.0
 
 ADD https://github.com/JetBrains/kotlin/releases/download/v$VER/kotlin-compiler-$VER.zip /kotlin.zip
 

@@ -1,8 +1,8 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache cmake g++ linux-headers ninja python3
 
-ENV VER=23.1.6
+ENV VER=23.1.7
 
 ADD --unpack https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-$VER.tar.gz /
 
