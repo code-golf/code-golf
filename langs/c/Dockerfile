@@ -1,6 +1,6 @@
 FROM alpine:3.24 AS builder
 
-RUN apk add --no-cache gcc make musl-dev patch
+RUN apk add --no-cache gcc linux-headers make musl-dev patch
 
 ENV VER=0.9.27
 
