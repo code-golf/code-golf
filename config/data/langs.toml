@@ -1713,23 +1713,8 @@ version   = '2.0.45'
 website   = 'https://codewithrockstar.com'
 example   = '''
 (Printing)
-My solution holds shorter alternatives
-My code holds complicated algorithms combined
-The trick was a convoluting find
-The game is programming, experiments, competition
-The night holds unnecessary keystrokes, repetition
-Victories are less code
-
-A byte is the breakthrough
-The record holds new optimisations
-Rock my solution like I circumvent limitations
-Rock my solution with my code, my code, the game, victories
-The leaderboard holds shortest entries
-
-Rock my solution with a byte
-Rock the leaderboard with the game, the trick, my code, the night
-My solution is with the leaderboard
-Whisper my solution with the record
+The program says Hello, World!
+whisper it
 
 (Looping)
 codegolf is perpetually bytesaving
