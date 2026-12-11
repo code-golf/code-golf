@@ -1,4 +1,4 @@
-FROM golang:1.27.4-alpine3.24
+FROM golang:1.27.5-alpine3.25
 
 ENV CGO_ENABLED=0 GOPATH= TZ=Europe/London
 
@@ -87,8 +87,8 @@ COPY --from=codegolf/lang-hush         / /langs/hush/rootfs/
 COPY --from=codegolf/lang-c            / /langs/c/rootfs/
 COPY --from=codegolf/lang-bqn          / /langs/bqn/rootfs/
 COPY --from=codegolf/lang-algol-68     / /langs/algol-68/rootfs/
-COPY --from=codegolf/lang-bash         / /langs/bash/rootfs/
 COPY --from=codegolf/lang-sql          / /langs/sql/rootfs/
+COPY --from=codegolf/lang-bash         / /langs/bash/rootfs/
 COPY --from=codegolf/lang-rebol        / /langs/rebol/rootfs/
 COPY --from=codegolf/lang-rexx         / /langs/rexx/rootfs/
 COPY --from=codegolf/lang-jq           / /langs/jq/rootfs/

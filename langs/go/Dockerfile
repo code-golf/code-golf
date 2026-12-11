@@ -1,6 +1,6 @@
-ARG VER=1.27.4
+ARG VER=1.27.5
 
-FROM golang:$VER-alpine3.24 AS builder
+FROM golang:$VER-alpine3.25 AS builder
 
 RUN apk add --no-cache gcc musl-dev
 

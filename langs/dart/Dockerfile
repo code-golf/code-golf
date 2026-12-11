@@ -2,7 +2,7 @@ FROM debian:trixie-slim AS builder
 
 RUN apt-get update && apt-get install --yes curl g++ git ninja-build python3
 
-ENV PATH=/depot_tools:$PATH VER=3.14.1
+ENV PATH=/depot_tools:$PATH VER=3.14.3
 
 RUN git clone --progress https://chromium.googlesource.com/chromium/tools/depot_tools
 

@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100-alpine3.24-amd64 AS builder
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101-alpine3.25-amd64 AS builder
 
 RUN apk add --no-cache gcc musl-dev zlib-dev
 

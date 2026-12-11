@@ -1,8 +1,8 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404-alpine3.24-amd64 AS builder
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25-amd64 AS builder
 
 RUN apk add --no-cache gcc musl-dev zlib-dev
 
-ENV VER=2.0.51
+ENV VER=2.0.52
 
 WORKDIR /rockstar
 

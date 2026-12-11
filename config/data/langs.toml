@@ -376,7 +376,7 @@ int main(int argc, char* argv[]) {
 args    = [ '/usr/bin/c-sharp', '-' ]
 env     = [ 'DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1' ]
 size    = '115 MiB'
-version = 'C# 15.0 on .NET 11.0.0'
+version = 'C# 15.0 on .NET 11.0.1'
 website = 'https://docs.microsoft.com/dotnet/csharp/'
 example = '''
 // Printing
@@ -464,8 +464,8 @@ eaN*
 [Clojure]
 args    = [ '/usr/bin/bb', '/proc/self/fd/0' ]
 procfs  = true
-size    = '72.6 MiB'
-version = 'Babashka 1.13.230'
+size    = '72.7 MiB'
+version = 'Babashka 1.13.231'
 website = 'https://babashka.org'
 example = '''
 ; Printing
@@ -518,7 +518,7 @@ end-program.
 [Coconut]
 args    = [ '/usr/bin/coconut', '--quiet', '--target', 'sys', '--keep-lines', '--argv' ]
 env     = [ 'PYTHON_COLORS=1' ]
-size    = '94.8 MiB'
+size    = '96.0 MiB'
 version = '3.3.1'
 website = 'https://coconut-lang.org'
 example = '''
@@ -631,7 +631,7 @@ void main(string[] argv) {
 args    = [ '/usr/bin/dart', '/proc/self/fd/0' ]
 procfs  = true
 size    = '189 MiB'
-version = '3.14.1'
+version = '3.14.3'
 website = 'https://dart.dev'
 example = '''
 void main(List<String> argv) {
@@ -696,7 +696,7 @@ args     = [ '/usr/bin/erlang', '-' ]
 env      = [ 'LANG=C.UTF-8' ]
 released = 2025-11-27
 size     = '51.2 MiB'
-version  = 'OTP 29.1.3'
+version  = 'OTP 29.2'
 website  = 'https://www.erlang.org'
 example  = '''
 main(Args) ->
@@ -714,7 +714,7 @@ main(Args) ->
 args    = [ '/usr/bin/f-sharp', '-' ]
 env     = [ 'DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1' ]
 size    = '119 MiB'
-version = 'F# 10.0 on .NET 11.0.0'
+version = 'F# 10.0 on .NET 11.0.1'
 website = 'https://fsharp.org'
 example = '''
 [<EntryPoint>]
@@ -848,8 +848,8 @@ pub fn main() {
 args    = [ '/usr/bin/gowrapper', '-' ]
 env     = [ 'GOCACHE=/tmp/cache' ]
 procfs  = true
-size    = '374 MiB'
-version = '1.27.4'
+size    = '375 MiB'
+version = '1.27.5'
 website = 'https://go.dev'
 example = '''
 package main
@@ -1064,7 +1064,7 @@ end
 [Hy]
 args       = [ '/usr/bin/hy', '-' ]
 experiment = 586
-size       = '46.4 MiB'
+size       = '47.6 MiB'
 version    = '1.3.1'
 website    = 'https://hylang.org'
 example    = '''
@@ -1193,8 +1193,8 @@ $ARGS.positional[]
 [Julia]
 args    = [ '/usr/bin/julia', '--color=yes', '--eval', '$code', '--' ]
 procfs  = true
-size    = '354 MiB'
-version = '1.13.4'
+size    = '355 MiB'
+version = '1.13.5'
 website = 'https://julialang.org'
 example = '''
 # Printing
@@ -1527,7 +1527,7 @@ args       = [ '/usr/bin/powershell' ]
 args-quine = [ '/usr/bin/powershell', '--explicit' ]
 env        = [ 'DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1' ]
 size       = '144 MiB'
-version    = 'PowerShell 7.7.0 on .NET 11.0.0'
+version    = 'PowerShell 7.7.1 on .NET 11.0.1'
 website    = 'https://docs.microsoft.com/powershell/scripting/overview'
 example    = '''
 # Printing
@@ -1547,10 +1547,10 @@ ForEach ($arg in $args) {
 [Prolog]
 args       = [ '/usr/bin/swipl', '-g', 'halt', '/tmp/code.pl' ]
 env        = [ 'LANG=C.UTF-8' ]
-size       = '64.7 MiB'
+size       = '65.2 MiB'
 stdin-fifo = true
 stdin-path = '/tmp/code.pl'
-version    = 'SWI-Prolog 11.0.1'
+version    = 'SWI-Prolog 11.0.2'
 website    = 'https://www.swi-prolog.org'
 example    = '''
 % Printing
@@ -1569,7 +1569,7 @@ example    = '''
 args    = [ '/usr/bin/python', '-u', '-' ]
 env     = [ 'PYTHON_COLORS=1' ]
 size    = '31.1 MiB'
-version = '3.15.2'
+version = '3.15.3'
 website = 'https://www.python.org'
 example = '''
 import sys
@@ -1709,7 +1709,7 @@ end
 args      = [ '/usr/bin/rockstar', '-' ]
 redirects = [ 'rockstar-2' ]
 size      = '3.39 MiB'
-version   = '2.0.51'
+version   = '2.0.52'
 website   = 'https://codewithrockstar.com'
 example   = '''
 (Printing)
@@ -1842,8 +1842,8 @@ G
 
 [SQL]
 args    = [ '/usr/bin/sql', '-' ]
-size    = '1.33 MiB'
-version = 'SQLite 3.54.1'
+size    = '1.36 MiB'
+version = 'SQLite 3.55.0'
 website = 'https://sqlite.org'
 example = '''
 -- Printing
