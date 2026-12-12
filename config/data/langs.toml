@@ -1713,17 +1713,17 @@ version   = '2.0.52'
 website   = 'https://codewithrockstar.com'
 example   = '''
 (Printing)
-print "Hello, World!"
+The program says Hello, World!
+whisper it
 
 (Looping)
-for x in 10
-  print x
-end
+codegolf is perpetually bytesaving
+for every hole in codegolf
+  shout the hole, yeah!
 
 (Accessing arguments)
-for arg in arguments
-  print arg
-end
+for every solution in the world
+  say the solution, baby
 '''
 
 [Ruby]
