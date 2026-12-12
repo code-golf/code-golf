@@ -1,16 +1,16 @@
 FROM nimlang/nim:2.2.6-alpine-slim AS builder
 
-ENV VER=0.10.0
+ENV VER=0.11.0
 
-RUN curl -#L https://github.com/arturo-lang/arturo/tarball/v$VER \
-  | tar xz --strip-components 1
+WORKDIR /arturo
 
-RUN ./build.nims --install --log --mode mini --release
+ADD https://github.com/arturo-lang/arturo.git#v$VER .
+
+RUN ./build.nims --log --musl --pgo --release
 
 FROM codegolf/lang-base
 
-COPY --from=0 /lib/ld-musl-*.so.1 /lib/
-COPY --from=0 /bin/arturo         /usr/bin/
+COPY --from=0 /arturo/bin/arturo /usr/bin/
 
 ENTRYPOINT ["arturo"]
 

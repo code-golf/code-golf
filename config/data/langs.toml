@@ -107,8 +107,8 @@ example  = '''
 [Arturo]
 args       = [ '/usr/bin/arturo', '-e', '$code' ]
 experiment = 915
-size       = '4.94 MiB'
-version    = '0.10.0'
+size       = '8.85 MiB'
+version    = '0.11.0'
 website    = 'https://arturo-lang.io'
 example    = '''
 ; Printing
@@ -1340,7 +1340,7 @@ args       = [ '/usr/bin/luau', '-O2', '-g0', '/tmp/code.luau', '-a' ]
 experiment = 1044
 size       = '2.64 MiB'
 stdin-path = '/tmp/code.luau'
-version    = '0.749'
+version    = '0.750'
 website    = 'https://luau.org'
 example    = '''
 -- Printing
