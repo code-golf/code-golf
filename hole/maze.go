@@ -38,7 +38,20 @@ func dig(i, j int, grid, dist [height][width]int) ([height][width]int, [height][
 	return grid, dist
 }
 
-func findExit(dist [height][width]int) (ei, ej int) {
+func findExit(dist [height][width]int, short bool) (ei, ej int) {
+	// Include a short route with deep branches off the solution path.
+	// Even from the centre, some corner is at least 24 steps away.
+	if short {
+		depth := randInt(10, 24)
+		for i, row := range dist {
+			for j, d := range row {
+				if d == depth {
+					return i, j
+				}
+			}
+		}
+	}
+
 	maxd := -1
 	for i := range height {
 		for j := range width {
@@ -142,7 +155,7 @@ var _ = answerFunc("maze", func() []Answer {
 		si := rand.IntN(height)
 
 		grid, dist = dig(si, sj, grid, dist)
-		ei, ej := findExit(dist)
+		ei, ej := findExit(dist, i == 0)
 		path := tracePath(dist, ei, ej)
 
 		runs[i] = []test{{
@@ -151,5 +164,5 @@ var _ = answerFunc("maze", func() []Answer {
 		}}
 	}
 
-	return outputTests(runs...)
+	return outputTests(shuffle(runs)...)
 })
