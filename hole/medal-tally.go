@@ -38,7 +38,7 @@ var _ = answerFunc("medal-tally", func() []Answer {
 	tests = append(tests, medalTallyTest(2, 1, 1, 0, 0))
 	tests = append(tests, medalTallyTest(1, 1, 0, 0, 0))
 
-	return outputTests(shuffle(tests))
+	return outputMultirunTests(tests)
 })
 
 func medalTallyTest(size, g, s, b, tie int) test {

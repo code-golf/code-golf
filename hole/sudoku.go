@@ -116,7 +116,7 @@ Numbers:
 	return false
 }
 
-func sudokuBoard(fillIn bool) Answer {
+func sudokuBoard(fillIn, sparseRows bool) Answer {
 	var board [boardSize][boardSize]int
 	var solutions int
 	solveSudoku(&board, 0, &solutions)
@@ -126,7 +126,17 @@ func sudokuBoard(fillIn bool) Answer {
 
 	// Clear random cells while keeping a unique solution. Only clear up-to 50
 	// cells so that brute force solutions are unlikely to time out.
-	for _, cell := range rand.Perm(cellCount)[:50] {
+	cells := rand.Perm(cellCount)
+	if sparseRows {
+		// Try clearing one row in each band. Each column then has
+		// several candidates, exercising the 3×3 block constraint.
+		cells = slices.DeleteFunc(cells, func(i int) bool {
+			return i/boardSize%blockSize != 0
+		})
+	} else {
+		cells = cells[:50]
+	}
+	for _, cell := range cells {
 		i := cell / boardSize
 		j := cell % boardSize
 
@@ -174,7 +184,7 @@ var _ = answerFunc("sudoku-fill-in", func() []Answer { return sudoku(true) })
 func sudoku(fillIn bool) []Answer {
 	answers := make([]Answer, 3)
 	for i := range answers {
-		answers[i] = sudokuBoard(fillIn)
+		answers[i] = sudokuBoard(fillIn, i == 0)
 	}
-	return answers
+	return shuffle(answers)
 }
