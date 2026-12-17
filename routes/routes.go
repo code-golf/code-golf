@@ -3,6 +3,7 @@ package routes
 import (
 	"net/http"
 
+	"github.com/code-golf/code-golf/github"
 	"github.com/code-golf/code-golf/middleware"
 	"github.com/go-chi/chi/v5"
 	"github.com/vinovest/sqlx"
@@ -37,6 +38,7 @@ func Router(db *sqlx.DB) http.Handler {
 	r.Post("/log-out", logOutPOST)
 	r.Get("/random", randomGET)
 	r.Get("/sitemap.xml", sitemapGET)
+	r.Post("/webhook/github", github.StarWebhook(db))
 
 	// Legacy redirects.
 	r.Get("/rankings", redir("/rankings/holes/all/all/bytes"))
