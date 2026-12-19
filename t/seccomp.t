@@ -1,9 +1,38 @@
 use t;
 
-is run( 'perl', 'syscall 248' )<stderr>, 'signal: bad system call (core dumped)',
-    'add_key syscall kills process';
+is run( 'c', q:to/C/ )<stderr>, 'signal: bad system call (core dumped)', 'add_key syscall kills process';
+    long syscall(long, ...);
+    int main() {
+    #if defined(__aarch64__)
+        syscall(217, 0, 0, 0, 0, 0);
+    #elif defined(__x86_64__)
+        syscall(248, 0, 0, 0, 0, 0);
+    #else
+    #error Unsupported architecture
+    #endif
+    }
+    C
+
+is run( 'c', q:to/C/ )<exit_code>, 0, 'symlink is allowed';
+    int symlink(const char *, const char *);
+    int main() { return symlink("target", "/tmp/seccomp-link") != 0; }
+    C
+
+my $c-arch = run( 'c', q:to/C/ )<stdout>.trim;
+    #include <stdio.h>
+    int main() {
+    #if defined(__aarch64__)
+        puts("aarch64");
+    #elif defined(__x86_64__)
+        puts("x86_64");
+    #else
+    #error Unsupported architecture
+    #endif
+    }
+    C
 
 # i386 syscalls, see https://github.com/code-golf/code-golf/pull/2729
+skip 'i386 syscalls require x86-64', 1 if $c-arch eq 'aarch64';
 subtest 'i386 syscalls' => {
     is run( 'assembly', q:to/ASM/ )<exit_code>, 31, 'i386 keyctl (288) blocked';
         mov $288, %eax          # i386 keyctl (288)
@@ -42,7 +71,7 @@ subtest 'i386 syscalls' => {
         buf: .string "Hello\n"
         len = . - buf
     ASM
-};
+} if $c-arch ne 'aarch64';
 
 subtest 'io_uring' => {
     is run( 'perl', 'syscall 425; exit $!' )<exit_code>, 38,
