@@ -148,12 +148,13 @@ int main(int argc, char *argv[]) {
     if (setuid(NOBODY) < 0)
         ERR_AND_EXIT("setuid");
 
-// Syscalls are architecture-specific and we only deploy on x86-64.
-#if defined(__x86_64__)
+// Syscall numbers in comments below are for x86-64.
+#if defined(__x86_64__) || defined(__aarch64__)
     // sudo journalctl -f _AUDIT_TYPE_NAME=SECCOMP
     // ... SECCOMP ... syscall=xxx ...
     struct sock_filter filter[] = {
         BPF_STMT(BPF_LD+BPF_W+BPF_ABS, offsetof(struct seccomp_data, arch)),
+#if defined(__x86_64__)
         BPF_JUMP(BPF_JMP+BPF_JEQ+BPF_K, AUDIT_ARCH_I386, 3, 0),
         BPF_JUMP(BPF_JMP+BPF_JEQ+BPF_K, AUDIT_ARCH_X86_64, 1, 0),
         BPF_STMT(BPF_RET+BPF_K, SECCOMP_RET_KILL),
@@ -192,6 +193,11 @@ int main(int argc, char *argv[]) {
         // SECCOMP auid=x uid=65534 gid=65534 ses=x pid=x comm="julia" exe="/usr/bin/julia" sig=31 arch=c000003e syscall=1008 compat=0 ip=x code=0x0
         #define __NR_julia 1008
         ALLOW(julia),
+#else
+        BPF_JUMP(BPF_JMP+BPF_JEQ+BPF_K, AUDIT_ARCH_AARCH64, 1, 0),
+        BPF_STMT(BPF_RET+BPF_K, SECCOMP_RET_KILL),
+        BPF_STMT(BPF_LD+BPF_W+BPF_ABS, offsetof(struct seccomp_data, nr)),
+#endif
 
         // Syscall 424 or higher can be found here:
         // https://github.com/torvalds/linux/blob/master/include/uapi/asm-generic/unistd.h
@@ -208,14 +214,20 @@ int main(int argc, char *argv[]) {
         ALLOW(ftruncate),         // 77
         ALLOW(memfd_create),      // 319
         ALLOW(memfd_secret),      // 447
+#if defined(__x86_64__)
         ALLOW(mknod),             // 133
+#endif
         ALLOW(mknodat),           // 259
         ALLOW(name_to_handle_at), // 303
+#if defined(__x86_64__)
         ALLOW(open),              // 2
+#endif
         ALLOW(open_by_handle_at), // 304
         ALLOW(openat),            // 257
         ALLOW(openat2),           // 437
+#if defined(__x86_64__)
         ALLOW(rename),            // 82
+#endif
         ALLOW(renameat),          // 264
         ALLOW(renameat2),         // 316
         ALLOW(truncate),          // 76
@@ -229,24 +241,35 @@ int main(int argc, char *argv[]) {
         ALLOW(getdents64),        // 217
         // ALLOW(getdents),       // 78 (Replaced by getdents64)
         // ALLOW(lookup_dcookie), // 212
+#if defined(__x86_64__)
         ALLOW(mkdir),             // 83
+#endif
         ALLOW(mkdirat),           // 258
+#if defined(__x86_64__)
         ALLOW(rmdir),             // 84
+#endif
 
         // Link Operations
         // ALLOW(link),      // 86
         // ALLOW(linkat),    // 265
+#if defined(__x86_64__)
         ALLOW(readlink),     // 89
+#endif
         ALLOW(readlinkat),   // 267
+#if defined(__x86_64__)
         ALLOW(symlink),      // 88 (Used by Swift)
-        // ALLOW(symlinkat), // 266
         ALLOW(unlink),       // 87
+#else
+        ALLOW(symlinkat),    // arm64 replacement for symlink
+#endif
         ALLOW(unlinkat),     // 263
 
         // Basic File Attributes
+#if defined(__x86_64__)
         ALLOW(access),          // 21
         ALLOW(chmod),           // 90
         ALLOW(chown),           // 92
+#endif
         ALLOW(faccessat),       // 269
         ALLOW(faccessat2),      // 439
         ALLOW(fchmod),          // 91
@@ -257,16 +280,24 @@ int main(int argc, char *argv[]) {
         // ALLOW(file_getattr), // 468
         // ALLOW(file_setattr), // 469
         ALLOW(fstat),           // 5
+#if defined(__x86_64__)
         ALLOW(futimesat),       // 261
         ALLOW(lchown),          // 94
         ALLOW(lstat),           // 6
+#endif
         ALLOW(newfstatat),      // 262
+#if defined(__x86_64__)
         ALLOW(stat),            // 4
+#endif
         ALLOW(statx),           // 332
         ALLOW(umask),           // 95
+#if defined(__x86_64__)
         ALLOW(utime),           // 132
+#endif
         ALLOW(utimensat),       // 280
+#if defined(__x86_64__)
         ALLOW(utimes),          // 235
+#endif
 
         // Extended File Attributes
         // ALLOW(fgetxattr),     // 193
@@ -287,7 +318,9 @@ int main(int argc, char *argv[]) {
         // ALLOW(setxattrat),    // 463
 
         // File Descriptor Manipulations
+#if defined(__x86_64__)
         ALLOW(dup2),  // 33
+#endif
         ALLOW(dup),   // 32
         ALLOW(dup3),  // 292
         ALLOW(fcntl), // 72
@@ -329,23 +362,33 @@ int main(int argc, char *argv[]) {
         DENY(io_uring_setup),     // 425
 
         // Multiplexed I/O
+#if defined(__x86_64__)
         ALLOW(epoll_create),  // 213
+#endif
         ALLOW(epoll_create1), // 291
         ALLOW(epoll_ctl),     // 233
         ALLOW(epoll_pwait),   // 281
+#if defined(__x86_64__)
         ALLOW(epoll_wait),    // 232
+#endif
         ALLOW(epoll_pwait2),  // 441
+#if defined(__x86_64__)
         ALLOW(poll),          // 7
+#endif
         ALLOW(ppoll),         // 271
         ALLOW(pselect6),      // 270
+#if defined(__x86_64__)
         ALLOW(select),        // 23
+#endif
 
         // Monitoring File Events
         // ALLOW(fanotify_init),  // 300
         // ALLOW(fanotify_mark),  // 301
         ALLOW(inotify_add_watch), // 254 (Used by Factor)
         ALLOW(inotify_init1),     // 294 (Used by Factor)
+#if defined(__x86_64__)
         ALLOW(inotify_init),      // 253 (Used by Factor)
+#endif
         ALLOW(inotify_rm_watch),  // 255 (Used by Factor)
 
         // Miscellaneous
@@ -405,7 +448,9 @@ int main(int argc, char *argv[]) {
         // Current Time of Day
         ALLOW(gettimeofday),    // 96
         // ALLOW(settimeofday), // 164
+#if defined(__x86_64__)
         ALLOW(time),            // 201
+#endif
 
         // POSIX Clocks
         ALLOW(clock_adjtime),   // 305
@@ -422,7 +467,9 @@ int main(int argc, char *argv[]) {
         ALLOW(timer_settime),    // 223
 
         // Timers
+#if defined(__x86_64__)
         ALLOW(alarm),     // 37
+#endif
         ALLOW(getitimer), // 36
         ALLOW(setitimer), // 38
 
@@ -447,8 +494,10 @@ int main(int argc, char *argv[]) {
         ALLOW(execveat),   // 322
         ALLOW(exit),       // 60
         ALLOW(exit_group), // 231
+#if defined(__x86_64__)
         ALLOW(fork),       // 57
         ALLOW(vfork),      // 58
+#endif
         ALLOW(wait4),      // 61
         ALLOW(waitid),     // 247
 
@@ -465,7 +514,9 @@ int main(int argc, char *argv[]) {
 
         // Process Group ID
         ALLOW(getpgid), // 121
+#if defined(__x86_64__)
         ALLOW(getpgrp), // 111
+#endif
         ALLOW(setpgid), // 109
 
         // Users and Groups
@@ -524,7 +575,9 @@ int main(int argc, char *argv[]) {
         ALLOW(mlock2),        // 325
         ALLOW(mlockall),      // 151
         ALLOW(mmap),          // 9
+#if defined(__x86_64__)
         ALLOW(modify_ldt),    // 154
+#endif
         ALLOW(mprotect),      // 10
         ALLOW(mremap),        // 25
         // ALLOW(mseal),      // 462
@@ -536,11 +589,15 @@ int main(int argc, char *argv[]) {
         ALLOW(pkey_mprotect), // 329
 
         // Threads
+#if defined(__x86_64__)
         ALLOW(arch_prctl),      // 158
+#endif
         ALLOW(capget),          // 125
         ALLOW(capset),          // 126
+#if defined(__x86_64__)
         ALLOW(get_thread_area), // 211
         ALLOW(set_thread_area), // 205
+#endif
         ALLOW(set_tid_address), // 218
 
         // Miscellaneous
@@ -568,7 +625,9 @@ int main(int argc, char *argv[]) {
 
         // Standard Signals
         ALLOW(kill),   // 62
+#if defined(__x86_64__)
         ALLOW(pause),  // 34
+#endif
         ALLOW(tgkill), // 234
         ALLOW(tkill),  // 200
 
@@ -584,10 +643,14 @@ int main(int argc, char *argv[]) {
         ALLOW(sigaltstack),       // 131
 
         // File Descriptor Based Signals
+#if defined(__x86_64__)
         ALLOW(eventfd),           // 284
+#endif
         ALLOW(eventfd2),          // 290
         ALLOW(pidfd_send_signal), // 424
+#if defined(__x86_64__)
         ALLOW(signalfd),          // 282
+#endif
         ALLOW(signalfd4),         // 289
 
         // Miscellaneous
@@ -598,7 +661,9 @@ int main(int argc, char *argv[]) {
         \*****/
 
         // Pipe
+#if defined(__x86_64__)
         ALLOW(pipe),     // 22
+#endif
         ALLOW(pipe2),    // 293
         ALLOW(splice),   // 275
         ALLOW(tee),      // 276
@@ -700,11 +765,15 @@ int main(int argc, char *argv[]) {
         // ALLOW(listmount), // 458
         ALLOW(statfs),       // 137
         // ALLOW(statmount), // 457
+#if defined(__x86_64__)
         ALLOW(sysfs),        // 139
         ALLOW(ustat),        // 136
+#endif
 
         // Miscellaneous (privileged)
+#if defined(__x86_64__)
         ALLOW(ioperm),             // 173 (Used by FreeBASIC)
+#endif
         // ALLOW(iopl),            // 172
         // ALLOW(kexec_file_load), // 320
         // ALLOW(kexec_load),      // 246
