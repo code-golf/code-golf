@@ -234,7 +234,7 @@ int main(int argc, char *argv[]) {
         ALLOW(rmdir),             // 84
 
         // Link Operations
-        // ALLOW(link),      // 86
+        ALLOW(link),         // 86 (Used by V)
         // ALLOW(linkat),    // 265
         ALLOW(readlink),     // 89
         ALLOW(readlinkat),   // 267
