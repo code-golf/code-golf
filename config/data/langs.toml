@@ -1886,13 +1886,13 @@ foreach (arg in vargv)
 '''
 
 [Stax]
-args       = [ '/usr/bin/stax', '-' ]
-env        = [ 'NODE_ICU_DATA=/usr/share/icu' ]
-released   = 2026-12-13
-size       = '75.6 MiB'
-version    = '1.2.1'
-website    = 'https://github.com/tomtheisen/stax'
-example    = '''
+args     = [ '/usr/bin/stax', '-' ]
+env      = [ 'NODE_ICU_DATA=/usr/share/icu' ]
+released = 2026-12-13
+size     = '75.6 MiB'
+version  = '1.2.1'
+website  = 'https://github.com/tomtheisen/stax'
+example  = '''
 `Printing`d
 "Hello, World!"P
 
