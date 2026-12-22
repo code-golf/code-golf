@@ -2,7 +2,7 @@ FROM mcr.microsoft.com/dotnet/sdk:11.0.101-alpine3.25-amd64 AS builder
 
 RUN apk add --no-cache gcc musl-dev zlib-dev
 
-ENV VER=770406a
+ENV VER=54048ba
 
 WORKDIR /hexagony
 

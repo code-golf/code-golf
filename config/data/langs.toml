@@ -107,8 +107,8 @@ example  = '''
 [Arturo]
 args       = [ '/usr/bin/arturo', '-e', '$code' ]
 experiment = 915
-size       = '8.85 MiB'
-version    = '0.11.0'
+size       = '8.84 MiB'
+version    = '0.11.1'
 website    = 'https://arturo-lang.io'
 example    = '''
 ; Printing
@@ -400,7 +400,7 @@ chdir      = '/tmp'
 compile    = [ '/usr/bin/clang', '-std=c++26', '--target=x86_64-alpine-linux-musl', '-O2', '-lstdc++', '-fcolor-diagnostics', '-o', 'code', 'code.cpp', '/unbuffered.cpp' ]
 size       = '118 MiB'
 stdin-path = 'code.cpp'
-version    = 'Clang 23.1.7'
+version    = 'Clang 23.1.8'
 website    = 'https://clang.llvm.org'
 example    = '''
 #include <print>
@@ -464,8 +464,8 @@ eaN*
 [Clojure]
 args    = [ '/usr/bin/bb', '/proc/self/fd/0' ]
 procfs  = true
-size    = '72.7 MiB'
-version = 'Babashka 1.13.231'
+size    = '72.8 MiB'
+version = 'Babashka 1.13.232'
 website = 'https://babashka.org'
 example = '''
 ; Printing
@@ -518,8 +518,8 @@ end-program.
 [Coconut]
 args    = [ '/usr/bin/coconut', '--quiet', '--target', 'sys', '--keep-lines', '--argv' ]
 env     = [ 'PYTHON_COLORS=1' ]
-size    = '96.0 MiB'
-version = '3.3.1'
+size    = '101 MiB'
+version = '3.4.0'
 website = 'https://coconut-lang.org'
 example = '''
 import sys
@@ -631,7 +631,7 @@ void main(string[] argv) {
 args    = [ '/usr/bin/dart', '/proc/self/fd/0' ]
 procfs  = true
 size    = '189 MiB'
-version = '3.14.3'
+version = '3.14.4'
 website = 'https://dart.dev'
 example = '''
 void main(List<String> argv) {
@@ -696,7 +696,7 @@ args     = [ '/usr/bin/erlang', '-' ]
 env      = [ 'LANG=C.UTF-8' ]
 released = 2025-11-27
 size     = '51.2 MiB'
-version  = 'OTP 29.2'
+version  = 'OTP 29.2.1'
 website  = 'https://www.erlang.org'
 example  = '''
 main(Args) ->
@@ -897,8 +897,8 @@ args     = [ '/usr/bin/groovy', '-e', '$code' ]
 env      = [ 'JAVA_HOME=/opt/java', 'JAVA_OPTS=-XX:ActiveProcessorCount=1' ]
 procfs   = true
 released = 2025-08-29
-size     = '68.1 MiB'
-version  = '6.0.1'
+size     = '68.4 MiB'
+version  = '6.0.2'
 website  = 'https://groovy-lang.org'
 example  = '''
 // Printing
@@ -1015,8 +1015,8 @@ class Main {
 
 [Hexagony]
 args    = [ '/usr/bin/hexagony', '-d', '-' ]
-size    = '4.20 MiB'
-version = '770406a'
+size    = '3.64 MiB'
+version = '54048ba'
 website = 'https://github.com/SirBogman/Hexagony'
 example = '''
           \ P r i n t i n g .
@@ -1275,8 +1275,8 @@ args       = [ '/usr/bin/lean' ]
 env        = [ 'LEAN_MAIN_USE_THREAD=0', 'LEAN_NUM_THREADS=0' ]
 experiment = 2702
 procfs     = true
-size       = '3.20 GiB'
-version    = '4.36.0'
+size       = '3.47 GiB'
+version    = '4.37.1'
 website    = 'https://lean-lang.org'
 example    = '''
 def main (args : List String) : IO Unit := do
@@ -1338,9 +1338,9 @@ end
 [Luau]
 args       = [ '/usr/bin/luau', '-O2', '-g0', '/tmp/code.luau', '-a' ]
 experiment = 1044
-size       = '2.64 MiB'
+size       = '2.66 MiB'
 stdin-path = '/tmp/code.luau'
-version    = '0.750'
+version    = '0.751'
 website    = 'https://luau.org'
 example    = '''
 -- Printing
@@ -1359,8 +1359,8 @@ end
 
 [Nim]
 args    = [ '/usr/bin/nim', 'r', '--colors:on', '-o:/tmp/code', '-' ]
-size    = '18.7 MiB'
-version = '2.4.2'
+size    = '18.9 MiB'
+version = '2.4.4'
 website = 'https://nim-lang.org'
 example = '''
 import os
@@ -1433,8 +1433,8 @@ main :: proc() {
 [Pascal]
 args    = [ '/usr/bin/pascal', '-' ]
 procfs  = true
-size    = '26.8 MiB'
-version = 'FPC 3.2.2'
+size    = '49.1 MiB'
+version = 'FPC 3.2.4'
 website = 'https://freepascal.org'
 example = '''
 var
@@ -1474,7 +1474,7 @@ say for @ARGV;
 [PHP]
 args    = [ '/usr/bin/php', '--' ]
 size    = '15.5 MiB'
-version = '8.6.0'
+version = '8.6.1'
 website = 'https://www.php.net'
 example = '''
 # Printing
@@ -1547,10 +1547,10 @@ ForEach ($arg in $args) {
 [Prolog]
 args       = [ '/usr/bin/swipl', '-g', 'halt', '/tmp/code.pl' ]
 env        = [ 'LANG=C.UTF-8' ]
-size       = '65.2 MiB'
+size       = '65.3 MiB'
 stdin-fifo = true
 stdin-path = '/tmp/code.pl'
-version    = 'SWI-Prolog 11.0.2'
+version    = 'SWI-Prolog 11.0.4'
 website    = 'https://www.swi-prolog.org'
 example    = '''
 % Printing
@@ -1907,7 +1907,7 @@ Lm
 args    = [ '/usr/bin/swift', '-color-diagnostics', '-module-cache-path', '/tmp', '-' ]
 procfs  = true
 size    = '583 MiB'
-version = '6.4.3'
+version = '6.4.4'
 website = 'https://swift.org'
 example = '''
 // Printing
@@ -1989,9 +1989,9 @@ example    = '''
 [Umka]
 args       = [ '/usr/bin/umka', '-warn', '/tmp/code.um' ]
 experiment = 1921
-size       = '996 KiB'
+size       = '975 KiB'
 stdin-path = '/tmp/code.um'
-version    = '1.5.7'
+version    = '2.0'
 website    = 'https://github.com/vtereshkov/umka-lang'
 example    = '''
 import "std.um"

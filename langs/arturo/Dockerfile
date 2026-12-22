@@ -1,6 +1,6 @@
 FROM nimlang/nim:2.2.6-alpine-slim AS builder
 
-ENV VER=0.11.0
+ENV VER=0.11.1
 
 WORKDIR /arturo
 

@@ -2,7 +2,7 @@ FROM debian:trixie-slim AS builder
 
 RUN apt-get update && apt-get install --yes binutils gcc
 
-ENV VER=4.36.0
+ENV VER=4.37.1
 
 WORKDIR /lean-$VER-linux
 

@@ -1,15 +1,18 @@
-ARG VER=3.2.2
+ARG VER=3.2.4
 
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 ARG VER
 
-RUN apk add --no-cache curl gcc musl-dev
+RUN apk add --no-cache gcc musl-dev
 
-RUN curl -# https://downloads.freepascal.org/fpc/dist/$VER/x86_64-linux/fpc-$VER.x86_64-linux.tar \
-  | tar x --strip-components 1 && sh install.sh
+ADD --unpack https://downloads.freepascal.org/fpc/dist/$VER/x86_64-linux/fpc-$VER.x86_64-linux.tar /
 
-COPY pascal.c /
+WORKDIR /fpc-$VER.x86_64-linux
+
+RUN sh install.sh
+
+COPY pascal.c .
 
 RUN gcc -Wall -Werror -Wextra -o /usr/bin/pascal -s pascal.c
 

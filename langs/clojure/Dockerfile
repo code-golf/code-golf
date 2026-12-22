@@ -1,6 +1,6 @@
 FROM codegolf/lang-base AS builder
 
-ENV VER=1.13.231
+ENV VER=1.13.232
 
 ADD --unpack https://github.com/babashka/babashka/releases/download/v$VER/babashka-$VER-linux-amd64-static.tar.gz /usr/bin
 

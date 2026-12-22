@@ -2,7 +2,7 @@ FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache clang gcc llvm-dev make openssl-dev
 
-ENV CC='clang' PYVER=3.15.3 VER=3.3.1
+ENV CC='clang' PYVER=3.15.3 VER=3.4.0
 
 ADD --unpack https://www.python.org/ftp/python/$PYVER/Python-$PYVER.tar.xz /
 
