@@ -1112,6 +1112,9 @@ preamble = '''
 '''
 
 ['DeVicci’s Tesseract Constant']
+authors = [
+    '018526f0-96e1-7b84-a927-97df00cea830', # neel11235813
+]
 category = 'Mathematics'
 links = [
     { name = 'MathWorld',    url = '//mathworld.wolfram.com/PrinceRupertsCube.html' },
