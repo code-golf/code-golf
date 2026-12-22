@@ -4,6 +4,7 @@ import "testing"
 
 func TestID(t *testing.T) {
 	for _, tt := range []struct{ name, id string }{
+		{"   ", "---"},
 		{"><>", "fish"},
 		{"C#", "c-sharp"},
 		{"C++", "cpp"},
@@ -27,5 +28,12 @@ func TestID(t *testing.T) {
 		if got := ID(tt.name); got != tt.id {
 			t.Errorf("ID(%v) = %v; want %v", tt.name, got, tt.id)
 		}
+	}
+}
+
+func TestWhitespaceCheevoName(t *testing.T) {
+	cheevo := CheevoByID["---"]
+	if cheevo == nil || cheevo.Name != "   " {
+		t.Fatal("the Whitespace cheevo must have exactly three spaces as its name")
 	}
 }

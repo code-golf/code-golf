@@ -164,6 +164,10 @@ BEGIN
     IF hole = 'brainfuck' AND lang = 'brainfuck' THEN
         earned := earn(earned, 'inception', user_id); END IF;
 
+    -- ⬜ Whitespace in Whitespace
+    IF hole::text = 'whitespace' AND lang::text = 'whitespace' THEN
+        earned := earn(earned, '---', user_id); END IF;
+
     -- 💍 Jeweler
     IF hole = 'diamonds' AND langs_for_hole @> '{crystal,ruby}' THEN
         earned := earn(earned, 'jeweler', user_id); END IF;
