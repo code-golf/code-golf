@@ -2108,6 +2108,93 @@ example    = '''
 #? (,}
 '''
 
+[Whitespace]
+args       = [ '/usr/bin/whitespace', '$code' ]
+experiment = 2821
+size       = '1.00 MiB' # Estimate, updated by build-langs.
+version    = '1b7edc9'
+website    = 'https://github.com/thaliaarchi/lazy-wspace'
+example    = """
+Printing   \t  \t\u0020\u0020\u0020
+\t
+     \t\t  \t \t
+\t
+     \t\t \t\t\u0020\u0020
+\t
+     \t\t \t\t\u0020\u0020
+\t
+     \t\t \t\t\t\t
+\t
+     \t \t\t\u0020\u0020
+\t
+     \t\u0020\u0020\u0020\u0020\u0020
+\t
+     \t \t \t\t\t
+\t
+     \t\t \t\t\t\t
+\t
+     \t\t\t  \t\u0020
+\t
+     \t\t \t\t\u0020\u0020
+\t
+     \t\t  \t\u0020\u0020
+\t
+     \t    \t
+\t
+     \t \t\u0020
+\t
+  Looping\u0020\u0020\u0020
+
+\u0020\u0020\u0020
+\u0020
+ \t
+ \t   \t \t\u0020
+\t
+     \t
+\t\u0020\u0020\u0020\u0020
+    \t \t\u0020
+\t  \t
+\t \t
+
+\u0020
+\u0020
+
+  \t
+\u0020
+
+AccessingArguments
+\u0020\u0020\u0020\u0020
+\u0020\u0020\u0020
+\t
+\t\u0020\u0020\u0020\u0020
+\t\t\t\u0020
+\u0020
+\t\t\t\t
+\u0020
+\u0020
+\t  \t
+\t
+\u0020\u0020
+\u0020
+\u0020\u0020
+
+   \t
+\u0020
+
+   \t \t\u0020
+\t
+\u0020\u0020
+\u0020
+\u0020\u0020
+
+  \t\t
+\u0020
+
+
+
+
+Arguments_are_NUL_terminated_on_STDIN. Read-character_stores_-1_at_EOF. Read-number_accepts_NUL_or_LF. Character_IO_uses_Unicode_codepoints."""
+
 [Wren]
 args    = [ '/usr/bin/wren', '-' ]
 size    = '522 KiB'

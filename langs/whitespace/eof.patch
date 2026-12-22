@@ -1,0 +1,24 @@
+diff --git a/lazy-wspace/src/vm/vm.rs b/lazy-wspace/src/vm/vm.rs
+index 87e27e3..d5b155b 100644
+--- a/lazy-wspace/src/vm/vm.rs
++++ b/lazy-wspace/src/vm/vm.rs
+@@ -186,8 +186,8 @@ impl<'a, I: BufReadCharsExt, O: Write + ?Sized> Vm<'a, I, O> {
+                 self.stack.force(2)?;
+                 let addr = self.stack.pop(inst)?;
+                 let ch = match self.stdin.read_char() {
+-                    Ok(Some(ch)) => Ok(ch),
+-                    Ok(None) => Err(EagerError::ReadcEof),
++                    Ok(Some(ch)) => Ok(Value::integer(ch as u32)),
++                    Ok(None) => Ok(Value::integer(-1)),
+                     Err(err) => match err.kind() {
+                         io::ErrorKind::InvalidData | io::ErrorKind::UnexpectedEof => {
+                             Err(EagerError::ReadcInvalidUtf8)
+@@ -195,7 +195,7 @@ impl<'a, I: BufReadCharsExt, O: Write + ?Sized> Vm<'a, I, O> {
+                         _ => panic!("unhandled IO error: {err}"),
+                     },
+                 }?;
+-                self.heap.store(addr, Value::integer(ch as u32).into())?;
++                self.heap.store(addr, ch.into())?;
+             }
+             Inst::Readi => {
+                 self.stack.force(2)?;

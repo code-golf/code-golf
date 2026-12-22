@@ -128,8 +128,13 @@ func play(
 	run.MultisetItemDelimiter = hole.MultisetItemDelimiter
 	run.Answer = holeJudges[hole.ID](*run)
 
-	// Stdout overflows, timeouts, and whitespace only output never pass.
-	if !run.stdoutOverflow && !run.Timeout && len(strings.TrimSpace(run.Stdout)) != 0 {
+	// Whitespace quines can legitimately consist entirely of whitespace, but
+	// empty output must still fail (including for an empty program).
+	hasOutput := len(strings.TrimSpace(run.Stdout)) != 0
+	if hole.ID == "quine" && lang.ID == "whitespace" {
+		hasOutput = run.Stdout != ""
+	}
+	if !run.stdoutOverflow && !run.Timeout && hasOutput {
 		if hole.CaseFold {
 			run.Pass = strings.EqualFold(run.Answer, run.Stdout)
 		} else {
@@ -304,6 +309,14 @@ func runCode(
 	// Run arguments.
 	switch lang.ID {
 	// Hole args passed through stdin for these langs separated by a null byte
+	case "whitespace":
+		// Terminate even an empty argument, while keeping EOF distinct from NUL.
+		var input strings.Builder
+		for _, arg := range run.Args {
+			input.WriteString(arg)
+			input.WriteByte(0)
+		}
+		cmd.Stdin = strings.NewReader(input.String())
 	case "awk", "brainfuck", "fish", "sed":
 		args := strings.Join(run.Args, "\x00")
 
