@@ -16,11 +16,13 @@ for (const a of $$<HTMLAnchorElement>('.log-in')) {
 }
 
 // Wire up mobile form navigation.
-$('#form-nav')?.addEventListener('change',
-    (e: Event) => location.href =
-        [
-            ...new FormData((e.target as HTMLFormElement).form).values(),
-        ].filter((v: string | FormDataEntryValue) => v).join('/'));
+$('#form-nav')?.addEventListener('change', (e: Event) => {
+    const ai = new URLSearchParams(location.search).get('ai');
+    location.href = [
+        ...new FormData((e.target as HTMLFormElement).form).values(),
+    ].filter((v: string | FormDataEntryValue) => v).join('/') +
+        (ai === 'human' || ai === 'ai' ? `?ai=${ai}` : '');
+});
 
 // Add suggestions to any input with a list.
 for (const input of $$<any>('[list]')) {

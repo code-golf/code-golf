@@ -167,6 +167,10 @@ func (l NavLink) PopulatePath(r *http.Request) string {
 		value, _ := url.QueryUnescape(r.PathValue(s[1 : len(s)-1]))
 		return value
 	}); Path != r.URL.Path {
+		if ai := r.URL.Query().Get("ai"); ai == "human" || ai == "ai" {
+			return Path + "?ai=" + ai
+		}
+
 		return Path
 	}
 
