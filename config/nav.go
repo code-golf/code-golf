@@ -181,7 +181,7 @@ func group(name, slug string, linkNames ...string) *LinkGroup {
 	}
 
 	for i, name := range linkNames {
-		group.Links[i] = &NavLink{Name: name, Slug: ID(name)}
+		group.Links[i] = {Name: name, Slug: ID(name)}
 	}
 
 	return &group
@@ -192,7 +192,7 @@ func groupsCheevos() (groups []*LinkGroup) {
 		group := group(category, "cheevo")
 
 		for _, cheevo := range cheevos {
-			group.Links = append(group.Links, &NavLink{
+			group.Links = append(group.Links, {
 				Emoji: cheevo.Emoji,
 				Name:  cheevo.Name,
 				Slug:  cheevo.ID,
@@ -213,23 +213,14 @@ func groupHoles(includeExperimental bool) *LinkGroup {
 	group := group("Hole", "hole", "All")
 
 	for _, hole := range HoleList {
-		group.Links = append(group.Links, &NavLink{
-			Name: hole.Name,
-			Slug: hole.ID,
-		})
+		group.Links = append(group.Links, {Name: hole.Name, Slug: hole.ID})
 	}
 
 	if includeExperimental {
-		group.Links = append(group.Links, &NavLink{
-			Heading: true,
-			Name:    "Experimental Hole",
-		})
+		group.Links = append(group.Links, {Heading: true, Name: "Experimental Hole"})
 
 		for _, hole := range ExpHoleList {
-			group.Links = append(group.Links, &NavLink{
-				Name: hole.Name,
-				Slug: hole.ID,
-			})
+			group.Links = append(group.Links, {Name: hole.Name, Slug: hole.ID})
 		}
 	}
 
@@ -240,23 +231,14 @@ func groupLangs(includeExperimental bool) *LinkGroup {
 	group := group("Language", "lang", "All")
 
 	for _, lang := range LangList {
-		group.Links = append(group.Links, &NavLink{
-			Name: lang.Name,
-			Slug: lang.ID,
-		})
+		group.Links = append(group.Links, {Name: lang.Name, Slug: lang.ID})
 	}
 
 	if includeExperimental {
-		group.Links = append(group.Links, &NavLink{
-			Heading: true,
-			Name:    "Experimental Language",
-		})
+		group.Links = append(group.Links, {Heading: true, Name: "Experimental Language"})
 
 		for _, lang := range ExpLangList {
-			group.Links = append(group.Links, &NavLink{
-				Name: lang.Name,
-				Slug: lang.ID,
-			})
+			group.Links = append(group.Links, {Name: lang.Name, Slug: lang.ID})
 		}
 	}
 

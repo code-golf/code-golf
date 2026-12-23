@@ -93,11 +93,7 @@ func init() {
 
 		// Add a key to UserEndpoint if we have one.
 		if key := os.Getenv(prefix + "_KEY"); key != "" {
-			u, err := url.Parse(config.UserEndpoint)
-			if err != nil {
-				panic(err)
-			}
-
+			u := url.MustParse(config.UserEndpoint)
 			q := u.Query()
 			q.Set("key", key)
 			u.RawQuery = q.Encode()

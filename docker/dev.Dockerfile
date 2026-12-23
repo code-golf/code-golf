@@ -1,4 +1,4 @@
-FROM golang:1.27.5-alpine3.25
+FROM golang:1.28rc1-alpine3.25
 
 ENV CGO_ENABLED=0 GOPATH= TZ=Europe/London
 

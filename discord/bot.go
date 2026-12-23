@@ -88,9 +88,7 @@ func init() {
 		if len(freshNames) > 0 {
 			topic = "Currently " + strings.Join(freshNames, " and ") + "."
 		}
-		if _, err = bot.ChannelEdit(
-			chanFreshID, &discordgo.ChannelEdit{Topic: topic},
-		); err != nil {
+		if _, err = bot.ChannelEdit(chanFreshID, {Topic: topic}); err != nil {
 			log.Println(err)
 			return
 		}
@@ -221,7 +219,7 @@ func recAnnounceToEmbed(announce *RecAnnouncement, db *sqlx.DB) *discordgo.Messa
 	// We iterate over the scorings rather than the map itself so that the order will be guaranteed
 	for _, scoring := range []string{"bytes", "chars", "bytes/chars"} {
 		if fieldValues[scoring] != "" {
-			embed.Fields = append(embed.Fields, &discordgo.MessageEmbedField{
+			embed.Fields = append(embed.Fields, {
 				Name:   pretty.Title(scoring),
 				Value:  fieldValues[scoring],
 				Inline: true,
@@ -319,7 +317,7 @@ func LogFailedRejudge(golfer *Golfer.Golfer, hole *config.Hole, lang *config.Lan
 		return
 	}
 
-	if _, err := bot.ChannelMessageSendEmbed(channel(hole, lang), &discordgo.MessageEmbed{
+	if _, err := bot.ChannelMessageSendEmbed(channel(hole, lang), {
 		Title:  fmt.Sprintf("%s in %s failed rejudge!", hole.Name, lang.Name),
 		URL:    "https://code.golf/rankings/holes/" + hole.ID + "/" + lang.ID + "/" + scoring,
 		Author: messageEmbedAuthor(golfer),
@@ -401,16 +399,13 @@ func logNewRecord(
 		hole.ID, lang.ID,
 	).Scan(&prevMessage, &prevChannelID); err == nil {
 		if channelID == prevChannelID {
-			newMessage, sendErr = bot.ChannelMessageSendComplex(channelID, &discordgo.MessageSend{
-				Embed: recAnnounceToEmbed(announcement, db),
-				Reference: &discordgo.MessageReference{
-					MessageID: prevMessage,
-					ChannelID: channelID,
-				},
+			newMessage, sendErr = bot.ChannelMessageSendComplex(channelID, {
+				Embed:     recAnnounceToEmbed(announcement, db),
+				Reference: {ChannelID: channelID, MessageID: prevMessage},
 			})
 		} else {
 			// We can't reply to a message in a different channel. Just link to it.
-			newMessage, sendErr = bot.ChannelMessageSendComplex(channelID, &discordgo.MessageSend{
+			newMessage, sendErr = bot.ChannelMessageSendComplex(channelID, {
 				Content: fmt.Sprintf("Previous: https://discord.com/channels/%s/%s/%s", guildID, prevChannelID, prevMessage),
 				Embed:   recAnnounceToEmbed(announcement, db),
 			})
@@ -461,7 +456,7 @@ func loadLastAnnouncement(db *sqlx.DB, channelID string) (announcement *RecAnnou
 }
 
 func messageEmbedAuthor(golfer *Golfer.Golfer) *discordgo.MessageEmbedAuthor {
-	return &discordgo.MessageEmbedAuthor{
+	return {
 		IconURL: golfer.AvatarURL,
 		Name:    golfer.Name,
 		URL:     "https://code.golf/golfers/" + golfer.Name,
@@ -493,8 +488,6 @@ func UpdateHoleOfTheWeekTopic() error {
 
 	topic, _ := config.HoleOfTheWeek()
 
-	_, err := bot.ChannelEdit(
-		chanHOTWID, &discordgo.ChannelEdit{Topic: pretty.HTML2Text(topic)},
-	)
+	_, err := bot.ChannelEdit(chanHOTWID, {Topic: pretty.HTML2Text(topic)})
 	return err
 }

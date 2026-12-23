@@ -10,7 +10,7 @@ bench:
 
 bump:
 	@go get -u
-	@go mod tidy -compat=1.27
+	@go mod tidy -compat=1.28
 	@npm upgrade
 
 cert:
@@ -75,8 +75,9 @@ mathjax-fonts:
 	@cp -r node_modules/mathjax/es5/output/chtml/fonts/woff-v2 public/mathjax-fonts
 
 lint:
-	@docker run --rm -v $(CURDIR):/app -w /app \
-	    golangci/golangci-lint:v2.16.0 golangci-lint run
+# Disabled until 1.28 support: https://github.com/golangci/golangci-lint/issues/6964
+#	@docker run --rm -v $(CURDIR):/app -w /app \
+#	    golangci/golangci-lint:v2.16.0 golangci-lint run
 
 	@node_modules/.bin/eslint assets/js
 

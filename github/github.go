@@ -17,7 +17,7 @@ var client = graphql.NewClient(
 	"https://api.github.com/graphql",
 	oauth2.NewClient(
 		context.Background(),
-		oauth2.StaticTokenSource(&oauth2.Token{AccessToken: accessToken}),
+		oauth2.StaticTokenSource({AccessToken: accessToken}),
 	),
 )
 
