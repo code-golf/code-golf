@@ -98,6 +98,11 @@ emoji       = '💼'
 description = 'Solve <a href=/fizz-buzz>Fizz Buzz</a>.'
 
 [['Hole/Lang Specific']]
+name        = '   '
+emoji       = '⬜'
+description = 'Solve <a href=/whitespace#whitespace>Whitespace in Whitespace</a>.'
+
+[['Hole/Lang Specific']]
 name        = '4×4'
 emoji       = '🚙'
 description = 'Solve <a href=/connect-four>Connect Four</a> in any four languages with four letter names.'
