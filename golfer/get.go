@@ -111,7 +111,8 @@ func GetInfo(db *sqlx.DB, name string) *GolferInfo {
 		          COUNT(*) FILTER (WHERE medal = 'silver' ) silver,
 		          COUNT(*) FILTER (WHERE medal = 'bronze' ) bronze
 		     FROM medals
-		    WHERE uses_ai IS NULL
+		     JOIN users ON users.id = user_id
+		    WHERE medals.uses_ai = users.uses_ai
 		 GROUP BY user_id
 		)  SELECT about,
 		          admin,

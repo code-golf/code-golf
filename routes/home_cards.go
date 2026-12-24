@@ -14,6 +14,8 @@ type Card struct {
 	Golfers, Points, Rank, TieCount int
 	Hole                            *config.Hole
 	Lang                            *config.Lang
+
+	MedalGolfers, MedalRank, MedalTieCount int
 }
 
 var cardList, expCardList []Card
@@ -64,7 +66,8 @@ func getHomeCards(r *http.Request) (cards []Card) {
 	if lang := settings["points-for"]; lang == "all" {
 		query = `WITH points AS (
 			   SELECT DISTINCT ON (hole)
-			          golfers, hole, lang, points, rank, tie_count
+			          golfers, hole, lang, points, rank, tie_count,
+			          medal_golfers, medal_rank, medal_tie_count
 			     FROM rankings
 			    WHERE scoring = $1 AND user_id = $2
 			 ORDER BY hole, points DESC, lang
@@ -72,19 +75,26 @@ func getHomeCards(r *http.Request) (cards []Card) {
 			          COALESCE(golfers,   -1) golfers,
 			          COALESCE(points,    -1) points,
 			          COALESCE(rank,      -1) rank,
-			          COALESCE(tie_count, -1) tie_count
+			          COALESCE(tie_count, -1) tie_count,
+			          COALESCE(medal_golfers,   0) medal_golfers,
+			          COALESCE(medal_rank,      0) medal_rank,
+			          COALESCE(medal_tie_count, 0) medal_tie_count
 			     FROM holes
 			LEFT JOIN points ON id = hole WHERE experiment = 0`
 	} else {
 		query = `WITH points AS (
-			   SELECT golfers, hole, lang, points_for_lang, rank, tie_count
+			   SELECT golfers, hole, lang, points_for_lang, rank, tie_count,
+			          medal_golfers, medal_rank, medal_tie_count
 			     FROM rankings
 			    WHERE scoring = $1 AND user_id = $2 AND lang = $3
 			)  SELECT id hole, lang,
 			          COALESCE(golfers,         -1) golfers,
 			          COALESCE(points_for_lang, -1) points,
 			          COALESCE(rank,            -1) rank,
-			          COALESCE(tie_count,       -1) tie_count
+			          COALESCE(tie_count,       -1) tie_count,
+			          COALESCE(medal_golfers,    0) medal_golfers,
+			          COALESCE(medal_rank,       0) medal_rank,
+			          COALESCE(medal_tie_count,  0) medal_tie_count
 			     FROM holes
 			LEFT JOIN points ON id = hole WHERE experiment = 0`
 
