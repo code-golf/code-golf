@@ -6,7 +6,7 @@ import (
 )
 
 var _ = answerFunc("billiards", func() []Answer {
-	tests := []test{}
+	tests := fixedTests("billiards")
 	addTest := func(height, width int) {
 		common := gcd(height, width)
 		patternSize := common * 2
