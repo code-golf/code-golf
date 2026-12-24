@@ -5647,6 +5647,85 @@ preamble = '''
     on a new line.
 '''
 
+[Whitespace]
+authors = [
+    '018526f0-96e1-7b84-a927-97df00cea830', # neel11235813
+]
+category = 'Computing'
+experiment = 2814
+links = [
+    { name = 'Esolang Wiki', url = '//esolangs.org/wiki/Whitespace' },
+]
+synopsis = 'Write a Whitespace interpreter.'
+preamble = '''
+<p>
+    Whitespace is a stack-based esoteric programming language with a stack,
+    a heap and control flow instructions. Its source consists of only spaces,
+    tabs and line feeds.
+
+<p>
+    Execute each Whitespace 0.3 program given as an argument with an empty
+    stack, heap and call stack. Print the result of each program followed by a
+    newline, even if that result is empty. The two input instructions are not
+    tested. The arguments contain literal spaces, tabs and line feeds.
+
+<p>
+    The table uses <code>S</code> for space, <code>T</code> for tab and
+    <code>L</code> for line feed.
+
+<table>
+    <tr><th>Instruction<th>Operation
+    <tr><td><code>SS n</code><td>Push <var>n</var>
+    <tr><td><code>SLS</code><td>Duplicate the top item
+    <tr><td><code>STS n</code><td>Copy the item at depth <var>n</var> (0 is the top)
+    <tr><td><code>SLT</code><td>Swap the top two items
+    <tr><td><code>SLL</code><td>Discard the top item
+    <tr><td><code>STL n</code><td>Remove <var>n</var> items below the top, preserving the top
+    <tr><td><code>TSSS</code><td>Add
+    <tr><td><code>TSST</code><td>Subtract
+    <tr><td><code>TSSL</code><td>Multiply
+    <tr><td><code>TSTS</code><td>Divide, rounding toward negative infinity
+    <tr><td><code>TSTT</code><td>Modulo, with the sign of the divisor if nonzero
+    <tr><td><code>TTS</code><td>Pop value, then address, and store the value
+    <tr><td><code>TTT</code><td>Pop address and push the stored value
+    <tr><td><code>LSS label</code><td>Define a label
+    <tr><td><code>LST label</code><td>Call a subroutine
+    <tr><td><code>LSL label</code><td>Jump to a label
+    <tr><td><code>LTS label</code><td>Pop and jump if zero
+    <tr><td><code>LTT label</code><td>Pop and jump if negative
+    <tr><td><code>LTL</code><td>Return from a subroutine
+    <tr><td><code>LLL</code><td>End the program
+    <tr><td><code>TLSS</code><td>Pop and print as an ASCII character
+    <tr><td><code>TLST</code><td>Pop and print as a signed decimal integer
+</table>
+
+<p>
+    Numbers begin with a sign (<code>S</code> for nonnegative or <code>T</code>
+    for negative), followed by zero or more binary digits (<code>S</code> is 0,
+    <code>T</code> is 1) and a terminating <code>L</code>. Leading zero digits
+    are allowed. Labels are possibly empty sequences of <code>S</code> and
+    <code>T</code> terminated by <code>L</code>. Labels are matched by their
+    exact sequence of bytes.
+
+<p>
+    Arithmetic pops the right operand, then the left operand. A remainder
+    <var>r</var> satisfies <code>a = b * floor(a / b) + r</code>.
+
+<p>You can assume that:
+
+<ul>
+    <li>All programs are valid and terminate via the end instruction.
+    <li>Subroutines and unreachable instructions may follow an end instruction.
+    <li>All integers, including heap addresses and arithmetic results, fit in
+        signed 32-bit integers.
+    <li>All stack operations are valid, heap reads access initialized addresses,
+        divisors are nonzero, and labels are defined exactly once.
+    <li>Character output is printable ASCII (32–126), horizontal tab or LF.
+        Programs do not end their output with LF or emit trailing spaces or tabs
+        on a line.
+</ul>
+'''
+
 ['Yellowstone Permutation']
 authors = [
     '0199e39c-12da-7bb5-9bd5-73eb397e3d2c', # JOrE20

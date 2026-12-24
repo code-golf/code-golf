@@ -85,7 +85,8 @@ CREATE TYPE hole AS ENUM (
     'topological-sort', 'tower-of-hanoi', 'transpose-sentence',
     'triangular-numbers', 'trinomial-triangle', 'turtle', 'tutorial',
     'ulam-sequence', 'united-states', 'vampire-numbers', 'van-eck-sequence',
-    'yellowstone-permutation', 'zeckendorf-representation', 'zodiac-signs',
+    'whitespace', 'yellowstone-permutation', 'zeckendorf-representation',
+    'zodiac-signs',
     'γ', 'λ', 'π', 'τ', 'φ', '√2', '𝑒'
 );
 
