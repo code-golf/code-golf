@@ -22,6 +22,8 @@ func recentSolutionsGET(w http.ResponseWriter, r *http.Request) {
 		Golfers, Rank, Strokes, TieCount int
 		Submitted                        time.Time
 		Time                             time.Duration
+
+		MedalGolfers, MedalRank, MedalTieCount int
 	}
 
 	data := struct {
@@ -56,7 +58,8 @@ func recentSolutionsGET(w http.ResponseWriter, r *http.Request) {
 	if err := session.Database(r).Select(
 		&data.Rows,
 		` SELECT avatar_url, experimental, golfers, hole, lang, name,
-		         strokes, rank, submitted, tie_count, time_ms * 1e6 time
+		         strokes, rank, submitted, tie_count, time_ms * 1e6 time,
+		         medal_golfers, medal_rank, medal_tie_count
 		    FROM rankings
 		    JOIN golfers_with_avatars ON user_id = id
 		   WHERE (hole = $1 OR $1 IS NULL)

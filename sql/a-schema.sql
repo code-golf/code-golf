@@ -341,6 +341,7 @@ GROUP BY hole, lang, scoring, uses_ai
 
 CREATE MATERIALIZED VIEW rankings AS WITH strokes AS (
     select hole, lang, scoring, user_id, submitted, time_ms,
+           users.uses_ai                                  golfer_uses_ai,
            holes.experiment != 0                          experimental_hole,
            langs.experiment != 0                          experimental_lang,
            holes.experiment != 0 OR langs.experiment != 0 experimental,
@@ -349,6 +350,7 @@ CREATE MATERIALIZED VIEW rankings AS WITH strokes AS (
       from solutions
       join holes ON hole = holes.id
       join langs ON lang = langs.id
+      join users ON user_id = users.id
      where not failing
 ), min as (
     select hole, scoring, min(strokes)::numeric Sa
@@ -368,6 +370,7 @@ CREATE MATERIALIZED VIEW rankings AS WITH strokes AS (
 ), points as (
     select hole, lang, scoring, user_id, strokes, other_strokes, submitted,
            experimental_hole, experimental_lang, experimental, time_ms,
+           golfer_uses_ai,
            coalesce(round(Sb / strokes * 1000), 0) points,
            coalesce(round(S  / strokes * 1000), 0) points_for_lang
       from strokes
@@ -383,7 +386,14 @@ CREATE MATERIALIZED VIEW rankings AS WITH strokes AS (
            rank()       over (partition by hole, scoring
                                   order by points desc, strokes) rank_overall,
            row_number() over (partition by hole, scoring
-                                  order by points desc, strokes, submitted) row_overall
+                                  order by points desc, strokes, submitted) row_overall,
+           count(*)     over (partition by hole, lang, scoring, golfer_uses_ai) medal_golfers,
+           rank()       over (partition by hole, lang, scoring, golfer_uses_ai
+                                  order by points_for_lang desc, strokes) medal_rank,
+           rank()       over (partition by hole, scoring, golfer_uses_ai
+                                  order by points desc, strokes) medal_rank_overall,
+           count(*)     over (partition by hole, lang, scoring, golfer_uses_ai,
+                                           strokes) medal_tie_count
       from points
 ), tie_count as (
     select hole, lang, scoring, strokes, count(*) tie_count

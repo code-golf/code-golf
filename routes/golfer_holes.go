@@ -10,7 +10,7 @@ import (
 // GET /golfers/{golfer}/holes/{display}/{scope}/{scoring}
 func golferHolesGET(w http.ResponseWriter, r *http.Request) {
 	type ranking struct {
-		Failing, IsUnicorn              bool
+		Failing, IsUnicorn, IsDiamond   bool
 		Golfers, Points, Rank, TieCount int
 	}
 
@@ -39,11 +39,14 @@ func golferHolesGET(w http.ResponseWriter, r *http.Request) {
 		`SELECT hole, lang, false, tie_count,
 		        CASE WHEN $1 THEN golfers_overall ELSE golfers         END,
 		        CASE WHEN $1 THEN points          ELSE points_for_lang END,
-		        CASE WHEN $1 THEN rank_overall    ELSE rank            END
+		        CASE WHEN $1 THEN rank_overall    ELSE rank            END,
+		        NOT $1 AND medal_golfers = 1,
+		        medal_tie_count = 1 AND 1 =
+		            CASE WHEN $1 THEN medal_rank_overall ELSE medal_rank END
 		   FROM rankings
 		  WHERE user_id = $2 AND scoring = $3 AND NOT experimental
 		  UNION ALL
-		 SELECT hole, lang, true, 0, 0, 0, 0
+		 SELECT hole, lang, true, 0, 0, 0, 0, false, false
 		   FROM solutions
 		   JOIN holes ON hole = holes.id
 		   JOIN langs ON lang = langs.id
@@ -64,10 +67,10 @@ func golferHolesGET(w http.ResponseWriter, r *http.Request) {
 
 		if err := rows.Scan(
 			&hole, &lang, &r.Failing, &r.TieCount, &r.Golfers, &r.Points, &r.Rank,
+			&r.IsUnicorn, &r.IsDiamond,
 		); err != nil {
 			panic(err)
 		}
-		r.IsUnicorn = data.Scope == "lang" && r.Golfers == 1
 
 		data.LangsUsed[lang] = true
 
