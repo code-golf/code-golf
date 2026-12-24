@@ -128,13 +128,18 @@ func rankingsHolesGET(w http.ResponseWriter, r *http.Request) {
 			data.LangID, data.Scoring, pager.PerPage, data.Pager.Offset, aiFilter,
 		}
 	} else if data.LangID == "all" {
+		rankCol := "rank_overall"
+		if aiFilter != nil {
+			rankCol = "RANK() OVER (ORDER BY rank_overall)"
+		}
+
 		sql = `SELECT avatar_url       avatar_url,
 			          country_flag     country_flag,
 			          lang             lang,
 			          name             name,
 			          other_strokes    other_strokes,
 			          points           points,
-			          rank_overall     rank,
+			          ` + rankCol + `  rank,
 			          row_overall      row,
 			          strokes          strokes,
 			          submitted        submitted,
@@ -151,13 +156,18 @@ func rankingsHolesGET(w http.ResponseWriter, r *http.Request) {
 			data.HoleID, data.Scoring, pager.PerPage, data.Pager.Offset, aiFilter,
 		}
 	} else {
+		rankCol := "rankings.rank"
+		if aiFilter != nil {
+			rankCol = "RANK() OVER (ORDER BY rankings.rank)"
+		}
+
 		sql = `SELECT avatar_url       avatar_url,
 			          country_flag     country_flag,
 			          lang             lang,
 			          name             name,
 			          other_strokes    other_strokes,
 			          points_for_lang  points,
-			          rank             rank,
+			          ` + rankCol + `  rank,
 			          row              row,
 			          strokes          strokes,
 			          submitted        submitted,
@@ -167,7 +177,7 @@ func rankingsHolesGET(w http.ResponseWriter, r *http.Request) {
 			     JOIN golfers_with_avatars ON user_id = id
 			    WHERE hole = $1 AND lang = $2 AND scoring = $3
 			      AND ($6::bool IS NULL OR uses_ai = $6)
-			 ORDER BY rank, submitted
+			 ORDER BY rankings.rank, submitted
 			    LIMIT $4 OFFSET $5`
 
 		bind = []any{

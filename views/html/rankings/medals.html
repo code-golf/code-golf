@@ -65,7 +65,7 @@
                     <td class=right       >{{ comma .Bronze  }}
             {{ else }}
                     <td>
-                        <a href="/rankings/holes/{{ .Hole.ID }}/{{ .Lang.ID }}/{{ .Scoring }}">
+                        <a href="/rankings/holes/{{ .Hole.ID }}/{{ .Lang.ID }}/{{ .Scoring }}{{ if ne $.Data.AI "all" }}?ai={{ $.Data.AI }}{{ end }}">
                             {{ svg .Lang.ID }}
                             {{ svg .Scoring }}
                             <span>{{ .Hole.Name }}</span>
