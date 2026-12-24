@@ -2013,11 +2013,11 @@ fn main() {
 '''
 
 [V]
-args       = [ '/usr/local/v', '-color', 'run', '/tmp/code.v' ]
+args       = [ '/usr/local/v', '-color', '-musl', '-nocache', 'run', '/tmp/code.v' ]
 procfs     = true
-size       = '43.6 MiB'
+size       = '108 MiB'
 stdin-path = '/tmp/code.v'
-version    = '0.5.1'
+version    = '0.5.3'
 website    = 'https://vlang.io'
 example    = '''
 import os
