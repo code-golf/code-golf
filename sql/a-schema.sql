@@ -296,7 +296,8 @@ CREATE UNLOGGED TABLE wiki (
     slug    text   NOT NULL PRIMARY KEY,
     section text,
     name    citext NOT NULL,
-    html    text   NOT NULL
+    html    text   NOT NULL,
+    html_v2 text   NOT NULL
 );
 
 -- Hole/lang isn't experimental and solution isn't failing.
