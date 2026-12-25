@@ -86,8 +86,7 @@ CREATE TYPE hole AS ENUM (
     'triangular-numbers', 'trinomial-triangle', 'turtle', 'tutorial',
     'ulam-sequence', 'united-states', 'vampire-numbers', 'van-eck-sequence',
     'whitespace', 'yellowstone-permutation', 'zeckendorf-representation',
-    'zodiac-signs',
-    'γ', 'λ', 'π', 'τ', 'φ', '√2', '𝑒'
+    'zodiac-signs', 'γ', 'λ', 'π', 'τ', 'φ', '√2', '𝑒'
 );
 
 -- FIXME Not wild about these being titlecase, all other enums are lowercase.
