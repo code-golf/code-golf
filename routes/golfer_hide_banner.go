@@ -29,7 +29,8 @@ func golferHideRestoreBannerPOST(w http.ResponseWriter, r *http.Request) {
 	} else if prefix := cheevoBannerRegex.FindString(banner); prefix != "" {
 		_, valid = config.CheevoByID[banner[len(prefix):]]
 	} else {
-		valid = holeOfTheWeekRegex.MatchString(banner)
+		valid = banner == "ai-assisted" ||
+			holeOfTheWeekRegex.MatchString(banner)
 	}
 
 	if valid {

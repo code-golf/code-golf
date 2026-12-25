@@ -41,6 +41,7 @@ type Golfer struct {
 	Following, Hiding                             pq.Int64Array
 	Pronouns, TimeZone                            null.String
 	Settings                                      Settings
+	Started                                       time.Time
 
 	// Has the golfer solved the latest hole/lang? Includes failing solutions.
 	SolvedHoleOfTheWeek, SolvedLatestHole, SolvedLatestLang bool
@@ -63,9 +64,6 @@ type GolferInfo struct {
 
 	// Slice of golfers referred
 	Referrals []GolferLink
-
-	// Start date
-	Started time.Time
 
 	UUID uuid.UUID
 }
