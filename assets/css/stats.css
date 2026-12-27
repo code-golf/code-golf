@@ -5,7 +5,7 @@ table { width: 100% }
 .flag { margin-right: .5rem }
 
 .versions {
-    columns: 4.5rem;
+    columns: 4.75rem;
     column-rule: 1px solid;
     color: var(--grey);
     font-size: .875rem;

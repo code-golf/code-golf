@@ -9,7 +9,7 @@ my $session = new-golfer :$dbh :id(123) :name<foo>;
 
 is-deeply settings, {
     :country(Str), :referrer_id(Int),
-    :!show_country, :theme<auto>, :time_zone(Str), :!uses_ai,
+    :!show_country, :theme<auto>, :time_zone(Str), :uses_ai,
 }, 'DB has defaults';
 
 for <country time_zone> {
@@ -18,10 +18,14 @@ for <country time_zone> {
 }
 
 post my %args = :country<GB>, :show_country<on>,
-    :theme<dark>, :time_zone<Europe/London>, :uses_ai<on>;
+    :theme<dark>, :time_zone<Europe/London>;
 
-is-deeply settings, %( |%args, :referrer_id(Int), :show_country, :uses_ai ),
+is-deeply settings, %( |%args, :referrer_id(Int), :show_country, :!uses_ai ),
     'DB is updated';
+
+post %( |%args, :uses_ai<on> );
+
+is-deeply settings<uses_ai>, True, 'uses_ai is True';
 
 post %( |%args, :referrer<BaR> );   # Case-insensitive
 

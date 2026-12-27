@@ -44,6 +44,20 @@ func banners(golfer *golfer.Golfer) (banners []banner) {
 		return
 	}
 
+	// AI-assisted by default.
+	aiDate := time.Date(2026, time.November, 1, 0, 0, 0, 0, time.UTC)
+	if golfer.UsesAI && golfer.Started.After(aiDate) {
+		banners = append(banners, {
+			Body: template.HTML(
+				"Due to the rise in use of LLMs, accounts created since " +
+					aiDate.Format("2 Jan 2006") + " are marked as AI-assisted. " +
+					"If this doesn't apply to yours you can toggle this in " +
+					"<a href=/golfer/settings>settings</a>."),
+			HideKey: "ai-assisted",
+			Type:    "info",
+		})
+	}
+
 	// Pending account deletion.
 	if delete := golfer.Delete; delete.Valid {
 		banners = append(banners, banner{

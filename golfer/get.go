@@ -42,6 +42,7 @@ func Get(db *sqlx.DB, sessionID uuid.UUID, userAgent string) *Golfer {
 		          u.show_country                            show_country,
 		          w.week IS NOT NULL                        solved_hole_of_the_week,
 		          u.sponsor                                 sponsor,
+		          u.started                                 started,
 		          u.theme                                   theme,
 		          u.time_zone                               time_zone,
 		          u.uses_ai                                 uses_ai,
@@ -111,6 +112,7 @@ func GetInfo(db *sqlx.DB, name string) *GolferInfo {
 		          COUNT(*) FILTER (WHERE medal = 'silver' ) silver,
 		          COUNT(*) FILTER (WHERE medal = 'bronze' ) bronze
 		     FROM medals
+		    WHERE uses_ai IS NULL
 		 GROUP BY user_id
 		)  SELECT about,
 		          admin,

@@ -18,9 +18,15 @@ func wikiGET(w http.ResponseWriter, r *http.Request) {
 		Nav         *config.Navigaton
 	}
 
+	col := "html"
+	if r.FormValue("mathml") == "1" {
+		col = "html_v2"
+	}
+
 	// Page.
 	if err := session.Database(r).Get(
-		&data, "SELECT html, name FROM wiki WHERE slug = $1", param(r, "*"),
+		&data, "SELECT "+col+" html, name FROM wiki WHERE slug = $1",
+		param(r, "*"),
 	); errors.Is(err, sql.ErrNoRows) {
 		w.WriteHeader(http.StatusNotFound)
 		return

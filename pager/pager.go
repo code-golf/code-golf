@@ -18,7 +18,7 @@ func New(r *http.Request) *Pager {
 	page, _ := strconv.Atoi(r.FormValue("page"))
 	page = max(page, 1)
 
-	return &Pager{base: r.URL, Offset: (page - 1) * PerPage, Page: page}
+	return {base: r.URL, Offset: (page - 1) * PerPage, Page: page}
 }
 
 func (p *Pager) Calculate() bool {

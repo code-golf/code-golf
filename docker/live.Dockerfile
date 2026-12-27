@@ -1,4 +1,4 @@
-FROM golang:1.27.4-alpine3.24
+FROM golang:1.28rc1-alpine3.25
 
 ENV CGO_ENABLED=0 GOAMD64=v4 GOPATH=
 
@@ -48,9 +48,9 @@ COPY --from=codegolf/lang-f-sharp      / /langs/f-sharp/rootfs/
 COPY --from=codegolf/lang-cpp          / /langs/cpp/rootfs/
 COPY --from=codegolf/lang-c-sharp      / /langs/c-sharp/rootfs/
 COPY --from=codegolf/lang-vala         / /langs/vala/rootfs/
+COPY --from=codegolf/lang-coconut      / /langs/coconut/rootfs/
 COPY --from=codegolf/lang-ocaml        / /langs/ocaml/rootfs/
 COPY --from=codegolf/lang-d            / /langs/d/rootfs/
-COPY --from=codegolf/lang-coconut      / /langs/coconut/rootfs/
 COPY --from=codegolf/lang-scala        / /langs/scala/rootfs/
 COPY --from=codegolf/lang-vyxal        / /langs/vyxal/rootfs/
 COPY --from=codegolf/lang-civet        / /langs/civet/rootfs/
@@ -69,6 +69,7 @@ COPY --from=codegolf/lang-cjam         / /langs/cjam/rootfs/
 COPY --from=codegolf/lang-java         / /langs/java/rootfs/
 COPY --from=codegolf/lang-erlang       / /langs/erlang/rootfs/
 COPY --from=codegolf/lang-javascript   / /langs/javascript/rootfs/
+COPY --from=codegolf/lang-pascal       / /langs/pascal/rootfs/
 COPY --from=codegolf/lang-hy           / /langs/hy/rootfs/
 COPY --from=codegolf/lang-v            / /langs/v/rootfs/
 COPY --from=codegolf/lang-golfscript   / /langs/golfscript/rootfs/
@@ -82,7 +83,6 @@ COPY --from=codegolf/lang-python       / /langs/python/rootfs/
 COPY --from=codegolf/lang-common-lisp  / /langs/common-lisp/rootfs/
 COPY --from=codegolf/lang-r            / /langs/r/rootfs/
 COPY --from=codegolf/lang-racket       / /langs/racket/rootfs/
-COPY --from=codegolf/lang-pascal       / /langs/pascal/rootfs/
 COPY --from=codegolf/lang-nim          / /langs/nim/rootfs/
 COPY --from=codegolf/lang-qore         / /langs/qore/rootfs/
 COPY --from=codegolf/lang-apl          / /langs/apl/rootfs/
@@ -90,6 +90,7 @@ COPY --from=codegolf/lang-php          / /langs/php/rootfs/
 COPY --from=codegolf/lang-hare         / /langs/hare/rootfs/
 COPY --from=codegolf/lang-j            / /langs/j/rootfs/
 COPY --from=codegolf/lang-picat        / /langs/picat/rootfs/
+COPY --from=codegolf/lang-arturo       / /langs/arturo/rootfs/
 COPY --from=codegolf/lang-iogii        / /langs/iogii/rootfs/
 COPY --from=codegolf/lang-harbour      / /langs/harbour/rootfs/
 COPY --from=codegolf/lang-tex          / /langs/tex/rootfs/
@@ -97,10 +98,9 @@ COPY --from=codegolf/lang-egel         / /langs/egel/rootfs/
 COPY --from=codegolf/lang-tcl          / /langs/tcl/rootfs/
 COPY --from=codegolf/lang-perl         / /langs/perl/rootfs/
 COPY --from=codegolf/lang-scheme       / /langs/scheme/rootfs/
-COPY --from=codegolf/lang-arturo       / /langs/arturo/rootfs/
 COPY --from=codegolf/lang-cobol        / /langs/cobol/rootfs/
-COPY --from=codegolf/lang-hexagony     / /langs/hexagony/rootfs/
 COPY --from=codegolf/lang-squirrel     / /langs/squirrel/rootfs/
+COPY --from=codegolf/lang-hexagony     / /langs/hexagony/rootfs/
 COPY --from=codegolf/lang-forth        / /langs/forth/rootfs/
 COPY --from=codegolf/lang-rockstar     / /langs/rockstar/rootfs/
 COPY --from=codegolf/lang-arkscript    / /langs/arkscript/rootfs/
@@ -110,8 +110,8 @@ COPY --from=codegolf/lang-hush         / /langs/hush/rootfs/
 COPY --from=codegolf/lang-c            / /langs/c/rootfs/
 COPY --from=codegolf/lang-bqn          / /langs/bqn/rootfs/
 COPY --from=codegolf/lang-algol-68     / /langs/algol-68/rootfs/
-COPY --from=codegolf/lang-bash         / /langs/bash/rootfs/
 COPY --from=codegolf/lang-sql          / /langs/sql/rootfs/
+COPY --from=codegolf/lang-bash         / /langs/bash/rootfs/
 COPY --from=codegolf/lang-rebol        / /langs/rebol/rootfs/
 COPY --from=codegolf/lang-rexx         / /langs/rexx/rootfs/
 COPY --from=codegolf/lang-jq           / /langs/jq/rootfs/

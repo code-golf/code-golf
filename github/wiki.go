@@ -10,6 +10,7 @@ import (
 	"github.com/go-git/go-git/v5"
 	"github.com/go-git/go-git/v5/storage/memory"
 	"github.com/vinovest/sqlx"
+	treeblood "github.com/wyatt915/goldmark-treeblood"
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
@@ -42,13 +43,20 @@ func Wiki(db *sqlx.DB) error {
 		return err
 	}
 
-	stmt, err := tx.Prepare("INSERT INTO wiki VALUES ($1, $2, $3, $4)")
+	stmt, err := tx.Prepare("INSERT INTO wiki VALUES ($1, $2, $3, $4, $5)")
 	if err != nil {
 		return err
 	}
 
 	markdown := goldmark.New(
 		goldmark.WithExtensions(extension.GFM),
+		goldmark.WithParserOptions(parser.WithAutoHeadingID()),
+		goldmark.WithRendererOptions(html.WithUnsafe()),
+	)
+
+	// V2 converts LaTeX math to MathML to avoid client side MathJax.
+	markdownV2 := goldmark.New(
+		goldmark.WithExtensions(extension.GFM, treeblood.MathML()),
 		goldmark.WithParserOptions(parser.WithAutoHeadingID()),
 		goldmark.WithRendererOptions(html.WithUnsafe()),
 	)
@@ -89,7 +97,14 @@ func Wiki(db *sqlx.DB) error {
 			return err
 		}
 
-		if _, err := stmt.Exec(slug, section, name, html.String()); err != nil {
+		var htmlV2 bytes.Buffer
+		if err := markdownV2.Convert(md, &htmlV2); err != nil {
+			return err
+		}
+
+		if _, err := stmt.Exec(
+			slug, section, name, html.String(), htmlV2.String(),
+		); err != nil {
 			return err
 		}
 	}

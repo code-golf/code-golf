@@ -6,8 +6,6 @@ import (
 	"testing"
 	"testing/synctest"
 	"time"
-
-	"github.com/code-golf/code-golf/golfer"
 )
 
 func TestBanners(t *testing.T) {
@@ -25,7 +23,7 @@ func TestBanners(t *testing.T) {
 			now, _ := time.Parse(time.RFC3339, tt.time)
 			time.Sleep(time.Until(now))
 
-			if !slices.ContainsFunc(banners(&golfer.Golfer{}), func(b banner) bool {
+			if !slices.ContainsFunc(banners({}), func(b banner) bool {
 				return strings.Contains(string(b.Body), tt.cheevo)
 			}) {
 				t.Errorf("banners(%v) didn't produce %v", tt.time, tt.cheevo)
