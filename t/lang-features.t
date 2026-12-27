@@ -11,6 +11,14 @@ is post-solution(|.value)<runs>[0]<stderr>, '', .key for
     raku-exp    => \(:lang<raku>       :code('use experimental')),
     tcl-min     => \(:lang<tcl>        :code('puts [expr min(5,6)]'));
 
+# Assembler output goes to stderr.
+my $asm = 'asm(R"(.print "compile")");';
+for '' => '', 'extern "C" int puts(const char*);int main(){puts("runtime");}' => 'runtime' {
+    my $run = post-solution(:lang<cpp> :code($asm ~ .key))<runs>[0];
+    is $run<stdout>, .value, 'Only C++ runtime output reaches stdout';
+    like $run<stderr>, /compile/, 'C++ assembler output reaches stderr';
+}
+
 # AVX 512 wouldn't work on the CI.
 like post-solution(:lang<j> :code('echo JVERSION'))<runs>[0]<stdout>,
     / '/j64/linux' /, 'J engine is baseline AMD 64 (no AVX 512)';

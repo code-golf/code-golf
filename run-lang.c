@@ -782,6 +782,9 @@ int main(int argc, char *argv[]) {
         pid_t pid;
 
         if (!(pid = fork())) {
+            if (dup2(STDERR_FILENO, STDOUT_FILENO) < 0)
+                ERR_AND_EXIT("dup2");
+
             execv(compile_argv[0], compile_argv);
             ERR_AND_EXIT("execv");
         }
