@@ -10,3 +10,177 @@
  redo:
      argc = argc0, argv = argv0;
      s = tcc_new();
+--- tccgen.c
++++ tccgen.c
+@@ -42,6 +42,7 @@
+ static int local_scope;
+ static int in_sizeof;
+ static int section_sym;
++static int no_asm; /* refuse asm blocks, set with -run */
+ 
+ ST_DATA int vlas_in_scope; /* number of VLAs that are currently in scope */
+ ST_DATA int vla_sp_root_loc; /* vla_sp_loc for SP before any VLAs were pushed */
+@@ -238,6 +239,7 @@
+     funcname = "";
+     anon_sym = SYM_FIRST_ANOM;
+     section_sym = 0;
++    no_asm = s1->output_type == TCC_OUTPUT_MEMORY;
+     const_wanted = 0;
+     nocode_wanted = 0x80000000;
+ 
+@@ -6190,6 +6192,8 @@
+         }
+         skip(';');
+     } else if (tok == TOK_ASM1 || tok == TOK_ASM2 || tok == TOK_ASM3) {
++        if (no_asm)
++            tcc_error("inline assembly is disabled");
+         asm_instr();
+     } else {
+         b = is_label();
+@@ -6951,6 +6955,8 @@
+ 
+         /* allocate symbol in corresponding section */
+         sec = ad->section;
++        if (sec && (sec->sh_flags & SHF_EXECINSTR))
++            tcc_error("data in an executable section is disabled");
+         if (!sec) {
+             if (has_init)
+                 sec = data_section;
+@@ -7161,6 +7167,8 @@
+                 break;
+             if (tok == TOK_ASM1 || tok == TOK_ASM2 || tok == TOK_ASM3) {
+                 /* global asm block */
++                if (no_asm)
++                    tcc_error("inline assembly is disabled");
+                 asm_global_instr();
+                 continue;
+             }
+--- tccrun.c
++++ tccrun.c
+@@ -25,6 +25,12 @@
+ 
+ #ifndef _WIN32
+ # include <sys/mman.h>
++# include <linux/filter.h>
++# include <linux/seccomp.h>
++# include <stddef.h>
++# include <sys/prctl.h>
++# include <sys/shm.h>
++# include <sys/syscall.h>
+ #endif
+ 
+ #ifdef CONFIG_TCC_BACKTRACE
+@@ -112,6 +118,47 @@
+     tcc_free(s1->runtime_mem);
+ }
+ 
++/* Only code that TCC generated may run. The sections are already W^X so stop
++   the program from creating or modifying any executable memory. */
++static void lock_down(void)
++{
++#define LOAD(field) \
++    BPF_STMT(BPF_LD+BPF_W+BPF_ABS, offsetof(struct seccomp_data, field))
++#define JUMP_IF(name, yes, no) \
++    BPF_JUMP(BPF_JMP+BPF_JEQ+BPF_K, __NR_##name, yes, no)
++#define DENY \
++    BPF_STMT(BPF_RET+BPF_K, SECCOMP_RET_ERRNO|EPERM)
++
++    static struct sock_filter filter[] = {
++        LOAD(nr),
++        JUMP_IF(execve,      0, 1), DENY,
++        JUMP_IF(execveat,    0, 1), DENY,
++        JUMP_IF(prctl,       0, 1), DENY,
++        JUMP_IF(ptrace,      0, 1), DENY,
++        JUMP_IF(userfaultfd, 0, 1), DENY,
++
++        /* These are fine unless they ask for executable memory, which is in
++           the third argument of all of them. */
++        JUMP_IF(mmap,          3, 0),
++        JUMP_IF(mprotect,      2, 0),
++        JUMP_IF(pkey_mprotect, 1, 0),
++        JUMP_IF(shmat,         0, 3),
++        LOAD(args[2]),
++        BPF_JUMP(BPF_JMP+BPF_JSET+BPF_K, PROT_EXEC|SHM_EXEC, 0, 1), DENY,
++        BPF_STMT(BPF_RET+BPF_K, SECCOMP_RET_ALLOW),
++    };
++    static struct sock_fprog fprog = {
++        sizeof(filter) / sizeof(filter[0]), filter
++    };
++
++    /* Not dumpable means /proc/self/mem, which ignores page protections, is
++       owned by root. The filter stops the program from reverting it. */
++    if (prctl(PR_SET_DUMPABLE, 0, 0, 0, 0)
++     || prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)
++     || prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &fprog, 0, 0))
++        tcc_error("could not lock down: %s", strerror(errno));
++}
++
+ /* launch the compiled program with the given arguments */
+ LIBTCCAPI int tcc_run(TCCState *s1, int argc, char **argv)
+ {
+@@ -122,6 +169,8 @@
+         return 0;
+     if (tcc_relocate(s1, TCC_RELOCATE_AUTO) < 0)
+         return -1;
++    /* before the lookup, so as not to change main's initial registers */
++    lock_down();
+     prog_main = tcc_get_symbol_err(s1, s1->runtime_main);
+ 
+ #ifdef CONFIG_TCC_BACKTRACE
+@@ -168,11 +217,8 @@
+     return (*prog_main)(argc, argv);
+ }
+ 
+-#if defined TCC_TARGET_I386 || defined TCC_TARGET_X86_64
+- #define RUN_SECTION_ALIGNMENT 63
+-#else
+- #define RUN_SECTION_ALIGNMENT 15
+-#endif
++/* Page align so that code and data never share a page. */
++#define RUN_SECTION_ALIGNMENT 4095
+ 
+ /* relocate code. Return -1 on error, required size if ptr is NULL,
+    otherwise copy code into buffer passed by the caller */
+@@ -222,12 +268,9 @@
+             offset += s->data_offset;
+             fill = -(mem + offset) & 15;
+         }
+-#if RUN_SECTION_ALIGNMENT > 15
+-        /* To avoid that x86 processors would reload cached instructions each time
+-           when data is written in the near, we need to make sure that code and data
+-           do not share the same 64 byte unit */
+-        fill = -(mem + offset) & RUN_SECTION_ALIGNMENT;
+-#endif
++        /* Start the data on a new page as the code's pages become read-only. Skip
++           a whole page too, programs may write to the bytes before the data. */
++        fill = (-(mem + offset) & RUN_SECTION_ALIGNMENT) + RUN_SECTION_ALIGNMENT + 1;
+     }
+ 
+     /* relocate symbols */
+@@ -262,9 +305,14 @@
+             memset(ptr, 0, length);
+         else
+             memcpy(ptr, s->data, length);
+-        /* mark executable sections as executable in memory */
+-        if (s->sh_flags & SHF_EXECINSTR)
+-            set_pages_executable((char*)ptr + ptr_diff, length);
++    }
++
++    /* Mark executable sections as executable in memory. Done after copying
++       every section as they share pages, and become read-only. */
++    for(i = 1; i < s1->nb_sections; i++) {
++        s = s1->sections[i];
++        if ((s->sh_flags & SHF_ALLOC) && (s->sh_flags & SHF_EXECINSTR))
++            set_pages_executable((void*)s->sh_addr, s->data_offset);
+     }
+ 
+ #ifdef _WIN64
+@@ -292,7 +340,7 @@
+     start = (addr_t)ptr & ~(PAGESIZE - 1);
+     end = (addr_t)ptr + length;
+     end = (end + PAGESIZE - 1) & ~(PAGESIZE - 1);
+-    if (mprotect((void *)start, end - start, PROT_READ | PROT_WRITE | PROT_EXEC))
++    if (mprotect((void *)start, end - start, PROT_READ | PROT_EXEC))
+         tcc_error("mprotect failed: did you mean to configure --with-selinux?");
+ # endif
+ # if defined TCC_TARGET_ARM || defined TCC_TARGET_ARM64
