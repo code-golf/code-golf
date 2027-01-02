@@ -142,6 +142,9 @@ int main(int argc, char *argv[]) {
     if (sethostname(STR_WITH_LEN("code-golf")) < 0)
         ERR_AND_EXIT("sethostname");
 
+    if (setgroups(0, NULL) < 0)
+        ERR_AND_EXIT("setgroups");
+
     if (setgid(NOBODY) < 0)
         ERR_AND_EXIT("setgid");
 
