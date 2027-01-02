@@ -167,6 +167,34 @@ for $dbh.execute('SELECT id FROM langs WHERE experiment = 0').allrows.flat {
         "Lang $i ($_) earns $earns";
 }
 
+
+# The hole and language are added independently. Exercise the achievement once
+# both are registered, including the existing experimental-achievement guard.
+subtest 'Whitespace in Whitespace' => {
+    my $registered = $dbh.execute(｢
+        SELECT EXISTS (SELECT 1 FROM holes WHERE id::text = 'whitespace')
+           AND EXISTS (SELECT 1 FROM langs WHERE id::text = 'whitespace')
+    ｣).row.head;
+
+    if $registered {
+        $dbh.execute('BEGIN');
+        LEAVE $dbh.execute('ROLLBACK');
+
+        $dbh.execute: ｢UPDATE holes SET experiment = 2814 WHERE id::text = 'whitespace'｣;
+        $dbh.execute: ｢UPDATE langs SET experiment = 2821 WHERE id::text = 'whitespace'｣;
+        is save-solution(:hole<whitespace>, :lang<whitespace>), '{}',
+            'The achievement is unavailable while both are experimental';
+
+        $dbh.execute: ｢UPDATE holes SET experiment = 0 WHERE id::text = 'whitespace'｣;
+        $dbh.execute: ｢UPDATE langs SET experiment = 0 WHERE id::text = 'whitespace'｣;
+        save-solution(:code<a>, :hole<whitespace>, :lang<whitespace>);
+        is $dbh.execute(｢SELECT COUNT(*) FROM cheevos WHERE user_id = 1 AND cheevo = '---'｣).row.head,
+            1, 'Solving Whitespace in Whitespace earns the cheevo';
+    } else {
+        skip 'Requires both the Whitespace hole and language', 1;
+    }
+};
+
 done-testing;
 
 sub save-solution(:$code = 'ab', :$hole, :$lang) {
