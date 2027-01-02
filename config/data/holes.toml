@@ -3781,13 +3781,13 @@ preamble = '''
 authors = [
     '0171fa59-629b-738f-8bb5-3c52b6722d5d', # AlephSquirrel
 ]
-category       = 'Computing'
+category                = 'Computing'
 multiset-item-delimiter = "\n"
-synopsis       = 'Print all triangulations of polygons with 3-8 sides.'
+released                = 2027-01-02
+synopsis                = 'Print all triangulations of polygons with 3-8 sides.'
 links = [
     { name = 'Wikipedia', url = '//en.wikipedia.org/wiki/Polygon_triangulation' },
 ]
-experiment = 2181
 preamble = '''
 <p>
     Print all possible triangulations of a regular polygon with 3-8 sides.
