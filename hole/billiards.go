@@ -38,10 +38,14 @@ var _ = answerFunc("billiards", func() []Answer {
 			}
 		}
 	}
-	for i := range 32 {
-		height := i%8 + 1
-		width := randInt(1, 20)
-		addTest(height, width)
+	// Include a single column and both coprime and non-coprime
+	// dimensions with multiple reflections. Preserve the number
+	// of tests for each height.
+	addTest(6, 4)
+	addTest(7, 3)
+	addTest(8, 1)
+	for i := range 29 {
+		addTest(i%8+1, randInt(1, 20))
 	}
 
 	return outputTestsWithSep("\n\n", shuffle(tests))
