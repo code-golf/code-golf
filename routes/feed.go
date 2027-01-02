@@ -25,7 +25,7 @@ func init() {
 		sha, created, id string
 		hole             bool
 	}{
-		{"76b1733", "2027-01-02 05:46:07", "polygon-triangulations", true},
+		{"10d0fcc", "2027-01-02 05:52:45", "polygon-triangulations", true},
 		{"de48bdc", "2026-12-13 01:06:55", "stax", false},
 		{"5684774", "2026-12-01 00:00:24", "p-adic-expansion", true},
 		{"2637852", "2026-11-01 00:09:50", "semiprime-numbers", true},
