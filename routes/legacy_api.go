@@ -227,7 +227,7 @@ func solutionPOST(w http.ResponseWriter, r *http.Request) {
 		}
 
 		// If any of the updates are record breakers, announce them on Discord
-		if len(recordUpdates) > 0 {
+		if len(recordUpdates) > 0 && !golfer.UsesAI {
 			go discord.LogNewRecord(golfer, holeObj, langObj, recordUpdates, db)
 		}
 

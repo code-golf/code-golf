@@ -76,7 +76,7 @@
                         {{- comma .Points -}}
                     {{- else if .IsUnicorn -}}
                         🦄
-                    {{- else if and (eq .Rank 1) (eq .TieCount 1) -}}
+                    {{- else if .IsDiamond -}}
                         💎
                     {{- else -}}
                         <span>{{ comma .Rank }}<sup>{{ ord .Rank }}</sup></span>

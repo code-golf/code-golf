@@ -18,6 +18,8 @@ BEGIN
             SELECT %I, RANK() OVER (ORDER BY %I), user_id
               FROM solutions
              WHERE NOT failing AND hole = $1 AND lang = $2 AND scoring = $3
+               AND user_id IN (SELECT id FROM users WHERE uses_ai =
+                              (SELECT uses_ai FROM users WHERE id = $4))
         ) SELECT %I, rank::int,
                  (SELECT COUNT(*) != 1 FROM ranks r WHERE r.rank = ranks.rank)
             FROM ranks WHERE user_id = $4',
@@ -36,6 +38,8 @@ BEGIN
             SELECT %I, RANK() OVER (ORDER BY %I), user_id
               FROM solutions
              WHERE NOT failing AND hole = $1 AND lang = $2 AND scoring = $3 AND user_id != $4
+               AND user_id IN (SELECT id FROM users WHERE uses_ai =
+                              (SELECT uses_ai FROM users WHERE id = $4))
         ) SELECT %I,
                  (SELECT COUNT(*)::int FROM ranks r WHERE r.rank = ranks.rank),
                  user_id
