@@ -322,8 +322,8 @@ example    = '''
 
 [brainfuck]
 args    = [ '/usr/bin/brainfuck', '-xc', '$code' ]
-size    = '55.7 KiB'
-version = '103be5b'
+size    = '68.0 KiB'
+version = '103eb38'
 website = 'https://github.com/primo-ppcg/bfci'
 example = '''
 >>Printing
@@ -464,8 +464,8 @@ eaN*
 [Clojure]
 args    = [ '/usr/bin/bb', '/proc/self/fd/0' ]
 procfs  = true
-size    = '72.8 MiB'
-version = 'Babashka 1.13.232'
+size    = '71.6 MiB'
+version = 'Babashka 1.13.233'
 website = 'https://babashka.org'
 example = '''
 ; Printing
@@ -823,8 +823,8 @@ end
 [Gleam]
 args    = [ '/usr/bin/gleam', '-' ]
 env     = [ 'ERL_LIBS=/tmp/build/dev/erlang', 'LANG=C.UTF-8' ]
-size    = '76.3 MiB'
-version = '1.19.2'
+size    = '76.8 MiB'
+version = '1.20.0'
 website = 'https://gleam.run'
 example = '''
 import argv
@@ -878,7 +878,7 @@ func main() {
 [GolfScript]
 args       = [ '/usr/bin/golfscript', '-n', '-e', '$code', '--' ]
 args-quine = [ '/usr/bin/golfscript', '-n', '-e', '$code', '-q', '--' ]
-size       = '38.7 MiB'
+size       = '51.4 MiB'
 version    = '6155e9f'
 website    = 'https://golfscript.com/golfscript/'
 example    = '''
@@ -1043,7 +1043,7 @@ example = '''
 [Hush]
 args       = [ '/usr/bin/hush', '-' ]
 experiment = 656
-size       = '2.03 MiB'
+size       = '1.99 MiB'
 version    = '0.1.4'
 website    = 'https://hush-shell.github.io'
 example    = '''
@@ -1084,7 +1084,7 @@ example    = '''
 args     = [ '/usr/bin/iogii', '-' ]
 procfs   = true
 released = 2026-05-21
-size     = '8.83 MiB'
+size     = '8.14 MiB'
 version  = '1.2.1'
 website  = 'https://golfscript.com/iogii/'
 example  = '''
@@ -1194,7 +1194,7 @@ $ARGS.positional[]
 args    = [ '/usr/bin/julia', '--color=yes', '--eval', '$code', '--' ]
 procfs  = true
 size    = '355 MiB'
-version = '1.13.5'
+version = '1.13.6'
 website = 'https://julialang.org'
 example = '''
 # Printing
@@ -1630,7 +1630,7 @@ for (arg in commandArgs(TRUE)) {
 args       = [ '/usr/bin/racket', '-e', '$code', '--' ]
 experiment = 1358
 size       = '30.2 MiB'
-version    = '9.3'
+version    = '9.4'
 website    = 'https://racket-lang.org'
 example    = '''
 ; Printing
@@ -1647,8 +1647,8 @@ example    = '''
 [Raku]
 args      = [ '/usr/bin/raku', '-' ]
 redirects = [ 'perl6' ]
-size      = '72.9 MiB'
-version   = 'Raku 6.d on Rakudo 2026.11'
+size      = '67.6 MiB'
+version   = 'Raku 6.d on Rakudo 2026.12'
 website   = 'https://raku.org'
 example   = '''
 # Printing
@@ -1728,8 +1728,8 @@ for every solution in the world
 
 [Ruby]
 args    = [ '/usr/bin/ruby', '-' ]
-size    = '38.6 MiB'
-version = '4.0.10'
+size    = '51.4 MiB'
+version = '4.1.0'
 website = 'https://www.ruby-lang.org'
 example = '''
 # Printing
@@ -1750,9 +1750,9 @@ end
 args       = [ 'code' ]
 chdir      = '/tmp'
 compile    = [ '/usr/local/bin/rustc', '--color=always', '--edition=2024', '-C', 'linker=/usr/bin/ld', '-O', 'code.rs' ]
-size       = '422 MiB'
+size       = '400 MiB'
 stdin-path = 'code.rs'
-version    = '1.100.1'
+version    = '1.101.0'
 website    = 'https://www.rust-lang.org'
 example    = '''
 fn main() {
@@ -1972,7 +1972,7 @@ Hello, World!
 [Uiua]
 args       = [ '/usr/bin/uiua', 'eval', '--', '$code' ]
 experiment = 1115
-size       = '31.4 MiB'
+size       = '29.1 MiB'
 version    = '0.19.1'
 website    = 'https://www.uiua.org'
 example    = '''

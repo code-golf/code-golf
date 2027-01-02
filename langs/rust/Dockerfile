@@ -1,7 +1,7 @@
 # Also bump Gleam, Hush, Uiua, ZuzuScript.
-ARG VER=1.100.1
+ARG VER=1.101.0
 
-FROM rust:$VER-alpine3.24 AS builder
+FROM rust:$VER-alpine3.25 AS builder
 
 ARG VER
 

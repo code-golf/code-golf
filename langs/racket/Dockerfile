@@ -1,8 +1,8 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache gcc linux-headers make musl-dev
 
-ENV VER=9.3
+ENV VER=9.4
 
 WORKDIR /racket
 

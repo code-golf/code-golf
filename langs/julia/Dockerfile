@@ -2,16 +2,11 @@ FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache autoconf cmake g++ gfortran linux-headers make python3
 
-ENV CXXFLAGS='-flto' LDFLAGS='-flto' VER=1.13.5
+ENV CXXFLAGS='-flto' LDFLAGS='-flto' VER=1.13.6
 
 ADD --unpack https://github.com/JuliaLang/julia/releases/download/v$VER/julia-$VER.tar.gz /
 
 WORKDIR /julia-$VER
-
-# Fix Musl support, see https://github.com/JuliaLang/julia/pull/63558
-RUN apk add --no-cache patch
-COPY 63558.patch .
-RUN patch -p1 < 63558.patch
 
 RUN make -j`nproc` prefix=/usr MARCH=x86-64-v3 install
 

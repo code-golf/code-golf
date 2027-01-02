@@ -1,8 +1,8 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache gcc git make musl-dev perl
 
-ENV VER=2026.11
+ENV VER=2026.12
 
 WORKDIR /raku
 
@@ -15,12 +15,6 @@ RUN ./Configure.pl            \
  && strip /usr/bin/rakudo     \
           /usr/lib/libmoar.so \
  && rm -r /usr/share/nqp/lib/profiler
-
-WORKDIR /usr/share/perl6/runtime
-
-RUN rm rakudo.moarvm       \
-       rakudo-debug.moarvm \
-       perl6-debug.moarvm
 
 FROM codegolf/lang-base
 

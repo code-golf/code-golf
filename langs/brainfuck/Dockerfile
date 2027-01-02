@@ -1,8 +1,8 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache gcc musl-dev
 
-ENV VER=103be5b
+ENV VER=103eb38
 
 WORKDIR /brainfuck
 

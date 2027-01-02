@@ -1,13 +1,13 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache clang gcc make
 
 # Also rebuild GolfScript, iogii.
-ENV VER=4.0.10
+ENV CPPFLAGS='-D__u32=uint32_t -D__u64=uint64_t' VER=4.1.0
 
 WORKDIR /ruby-$VER
 
-ADD --unpack https://cache.ruby-lang.org/pub/ruby/4.0/ruby-$VER.tar.xz /
+ADD --unpack https://cache.ruby-lang.org/pub/ruby/4.1/ruby-$VER.tar.xz /
 
 # Prefer clang to gcc as it produces smaller binaries with adequate stack.
 RUN ./configure            \
@@ -19,7 +19,7 @@ RUN ./configure            \
  && strip -s /usr/bin/ruby
 
 # Remove some default gems we don't need.
-RUN cd /usr/lib/ruby/4.0.0 && rm -rf \
+RUN cd /usr/lib/ruby/4.1.0 && rm -rf \
                       English.rb     \
                       benchmark*     \
                       bundler*       \

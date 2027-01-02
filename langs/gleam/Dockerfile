@@ -1,6 +1,6 @@
-FROM rust:1.100.1-slim-trixie AS builder
+FROM rust:1.101.0-slim-trixie AS builder
 
-ENV VER=1.19.2
+ENV VER=1.20.0
 
 WORKDIR /gleam
 
